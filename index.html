@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio · Odoo Developer</title>
+  <meta name="description" content="ผลงานพัฒนา Odoo 14 / Odoo 18 และแอปมือถือ Flutter">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* ตั้งธีมและภาษาก่อนวาดหน้า กันจอกะพริบ */
+    (function () {
+      try {
+        var t = localStorage.getItem('pf-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        var q = new URLSearchParams(location.search).get('lang');
+        var l = q || localStorage.getItem('pf-lang');
+        if (l === 'en' || l === 'th') document.documentElement.lang = l;
+      } catch (e) { /* เปิดแบบไม่มี storage ก็ใช้ค่าเริ่มต้น */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+        <span class="brand-name" id="brandName"></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Sections"></nav>
+      <div class="tools">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button type="button" data-lang="th">TH</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeBtn"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero wrap"></section>
+    <section class="wrap stats" id="stats" aria-label="Key numbers"></section>
+
+    <section id="overview" class="section">
+      <div class="wrap" id="overviewInner"></div>
+    </section>
+
+    <section id="featured" class="section section-alt">
+      <div class="wrap" id="featuredInner"></div>
+    </section>
+
+    <section id="apps" class="section">
+      <div class="wrap" id="appsInner"></div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="wrap" id="projectsInner"></div>
+    </section>
+
+    <section id="activity" class="section">
+      <div class="wrap" id="activityInner"></div>
+    </section>
+
+    <section id="modules" class="section section-alt">
+      <div class="wrap" id="modulesInner"></div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="wrap" id="skillsInner"></div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="wrap" id="contactInner"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap" id="footerInner"></div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lb-close icon-btn" id="lbClose"></button>
+    <button type="button" class="lb-nav lb-prev icon-btn" id="lbPrev"></button>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next icon-btn" id="lbNext"></button>
+  </div>
+
+  <noscript>
+    <p class="noscript">หน้านี้ต้องเปิด JavaScript · This page needs JavaScript enabled.</p>
+  </noscript>
+
+  <script src="content.js"></script>
+  <script src="modules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
