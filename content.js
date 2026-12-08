@@ -891,7 +891,7 @@ window.PORTFOLIO = {
     { group: { th: "ข้อมูลและ API", en: "Data & APIs" }, items: ["PostgreSQL / SQL", "REST API", "XML-RPC / JSON-RPC", "SOAP", "Google Sheets API", "Google Maps Routes API"] },
     { group: { th: "แอปมือถือ", en: "Mobile" }, items: ["Flutter / Dart", "GPS & Background location", "Google Maps", "Push notification", "Google Play Console", "App Store Connect", "Codemagic CI"] },
     { group: { th: "เว็บ", en: "Web" }, items: ["TypeScript", "React", "Three.js", "Electron", "Node.js", "HTML / CSS"] },
-    { group: "AI", items: ["Gemini", "DeepSeek", { th: "OCR ภาษาไทย", en: "Thai OCR" }, { th: "ออกแบบขั้นตอนตรวจผล AI", en: "Designing AI verification steps" }, "MCP (Claude / n8n)", "Claude Code"] },
+    { group: "AI", items: ["Gemini", "DeepSeek", "Qwen", { th: "OCR ภาษาไทย", en: "Thai OCR" }, { th: "ออกแบบขั้นตอนตรวจผล AI", en: "Designing AI verification steps" }, "MCP (Claude / n8n)", "Claude Code"] },
     { group: { th: "ระบบและ DevOps", en: "Systems & DevOps" }, items: ["Docker / Compose", "nginx", "Linux server", "Git / GitHub", { th: "สำรองข้อมูลและขั้นตอน deploy", en: "Backups & release process" }] },
     { group: { th: "ความรู้ธุรกิจ", en: "Business domain" }, items: [
       { th: "VAT · หัก ณ ที่จ่าย · ภ.ง.ด. · ปิดงบ", en: "VAT · withholding tax · PND forms · year-end closing" },
