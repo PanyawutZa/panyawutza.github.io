@@ -30,16 +30,17 @@
     th: {
       skip: 'ข้ามไปเนื้อหา',
       navLabel: 'ส่วนต่าง ๆ ของหน้า',
-      nav: { overview: 'ภาพรวม', featured: 'งานเด่น', apps: 'แอปมือถือ', projects: 'โปรเจกต์อื่น', approach: 'วิธีทำงาน', skills: 'ทักษะ', activity: 'ไทม์ไลน์', modules: 'โมดูลทั้งหมด', contact: 'ติดต่อ' },
+      nav: { overview: 'ภาพรวม', featured: 'ผลงาน', projects: 'โปรเจกต์อื่น', approach: 'วิธีทำงาน', skills: 'ทักษะ', activity: 'ไทม์ไลน์', modules: 'โมดูลทั้งหมด', contact: 'ติดต่อ' },
       themeToLight: 'เปลี่ยนเป็นโหมดสว่าง', themeToDark: 'เปลี่ยนเป็นโหมดมืด',
       langLabel: 'เปลี่ยนภาษา',
       heroPill: 'ผลงานพัฒนาระบบ ERP และแอปมือถือ',
-      ctaFeatured: 'ดูงานเด่น', ctaApps: 'ดูแอปมือถือ', ctaPdf: 'บันทึกเป็น PDF',
+      ctaFeatured: 'ดูผลงาน', ctaApps: 'ดูแอปมือถือ', ctaPdf: 'บันทึกเป็น PDF',
       workplace: 'ที่ทำงาน', period: 'ช่วงเวลา', location: 'พื้นที่',
       overview: { eyebrow: 'ภาพรวม', h: 'ระบบที่ดูแลทั้งหมดในภาพเดียว', p: 'Odoo 18 เป็นศูนย์กลาง แอปมือถือและบริการภายนอกเชื่อมเข้ามาผ่าน API ส่วน Odoo 14 ทยอยส่งข้อมูลมาจนถึงวันตัดระบบ' },
       archUsers: 'ผู้ใช้งาน', archServices: 'บริการภายนอก', archCoreSub: 'ระบบหลักที่พัฒนาและดูแล',
-      featured: { eyebrow: 'งานเด่น', h: 'โจทย์ → สิ่งที่ทำ → ผลลัพธ์', p: 'ตัวเลขในแต่ละงานนับจากโค้ดและข้อมูลจริง ภาพหน้าจอมาจาก Odoo 18 ระบบจริง (เบลอชื่อคนและชื่อเครื่องแล้ว) กดที่ภาพเพื่อขยาย' },
+      featured: { eyebrow: 'ผลงาน', h: 'ผลงานแยกตามระบบงาน', p: 'จัดเป็น 7 หมวดตามระบบที่บริษัทใช้จริง แต่ละงานบอกโจทย์และผลลัพธ์ กด "ดูสิ่งที่ทำ" เพื่ออ่านรายละเอียด ภาพหน้าจอมาจาก Odoo 14 และ 18 ระบบจริง (เบลอชื่อคนและข้อมูลลูกค้าแล้ว) กดที่ภาพเพื่อขยาย' },
       problem: 'โจทย์', solution: 'สิ่งที่ทำ', result: 'ผลลัพธ์', details: 'รายละเอียดทางเทคนิค', moreLabel: 'ดูสิ่งที่ทำและรายละเอียด',
+      groupNav: 'เลือกหมวดผลงาน', groupLabel: 'หมวด', items: 'งาน', appKicker: 'แอปมือถือ · Flutter', appDesc: 'แอปนี้ทำอะไร', appFeatures: 'ความสามารถ',
       approach: { eyebrow: 'วิธีทำงาน', h: 'ทำอย่างไรให้ระบบใช้ได้จริง', p: 'หลักที่ใช้กับทุกงานในหน้านี้' },
       apps: { eyebrow: 'แอปมือถือ', h: 'แอปที่ต่อกับ Odoo โดยตรง', p: 'หน้าจอจริงจากมือถือ เลื่อนดูด้านข้าง หรือกดที่ภาพเพื่อขยาย' },
       projects: { eyebrow: 'โปรเจกต์อื่น', h: 'งานนอกเหนือจาก ERP', p: 'เว็บ ผลิตภัณฑ์ และต้นแบบที่พัฒนาควบคู่กัน' },
@@ -59,16 +60,17 @@
     en: {
       skip: 'Skip to content',
       navLabel: 'Page sections',
-      nav: { overview: 'Overview', featured: 'Highlights', apps: 'Mobile apps', projects: 'Projects', approach: 'How I work', skills: 'Skills', activity: 'Timeline', modules: 'All modules', contact: 'Contact' },
+      nav: { overview: 'Overview', featured: 'Work', projects: 'Projects', approach: 'How I work', skills: 'Skills', activity: 'Timeline', modules: 'All modules', contact: 'Contact' },
       themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode',
       langLabel: 'Change language',
       heroPill: 'ERP & mobile development portfolio',
-      ctaFeatured: 'See highlights', ctaApps: 'See the apps', ctaPdf: 'Save as PDF',
+      ctaFeatured: 'See the work', ctaApps: 'See the apps', ctaPdf: 'Save as PDF',
       workplace: 'Workplace', period: 'Period', location: 'Location',
       overview: { eyebrow: 'Overview', h: 'The whole system at a glance', p: 'Odoo 18 sits at the center, mobile apps and outside services connect through APIs, and Odoo 14 keeps feeding data until cutover.' },
       archUsers: 'Users', archServices: 'Outside services', archCoreSub: 'Core system I build and run',
-      featured: { eyebrow: 'Highlights', h: 'Problem → what I built → result', p: 'Numbers come from the code and real data. Screenshots are from the live Odoo 18 system with names of people and PCs blurred. Tap an image to enlarge.' },
+      featured: { eyebrow: 'Work', h: 'Work, grouped by system', p: 'Seven areas that match the systems the company runs on. Each item shows the problem and the result; open "What I built" for details. Screenshots come from the live Odoo 14 and 18 systems with people and customer data blurred. Tap an image to enlarge.' },
       problem: 'Problem', solution: 'What I built', result: 'Result', details: 'Technical details', moreLabel: 'What I built & technical details',
+      groupNav: 'Jump to an area', groupLabel: 'Area', items: 'items', appKicker: 'Mobile app · Flutter', appDesc: 'What it does', appFeatures: 'Features',
       approach: { eyebrow: 'How I work', h: 'How I make systems people can rely on', p: 'The habits behind every project on this page.' },
       apps: { eyebrow: 'Mobile apps', h: 'Apps that talk to Odoo directly', p: 'Real screens from a phone. Scroll sideways, or tap an image to enlarge.' },
       projects: { eyebrow: 'Other projects', h: 'Beyond the ERP', p: 'Websites, products and prototypes built alongside.' },
@@ -181,7 +183,7 @@
     return (a + b).toUpperCase();
   }
 
-  var SECTION_NO = { overview: 1, featured: 2, apps: 3, projects: 4, approach: 5, skills: 6, activity: 7, modules: 8, contact: 9 };
+  var SECTION_NO = { overview: 1, featured: 2, projects: 3, approach: 4, skills: 5, activity: 6, modules: 7, contact: 8 };
 
   function heading(key) {
     var h = u(key);
@@ -201,7 +203,7 @@
   }
 
   /* ---------- top bar ---------- */
-  var SECTIONS = ['overview', 'featured', 'apps', 'projects', 'approach', 'skills', 'activity', 'modules', 'contact'];
+  var SECTIONS = ['overview', 'featured', 'projects', 'approach', 'skills', 'activity', 'modules', 'contact'];
 
   function effectiveTheme() {
     /* ค่าเริ่มต้นของเว็บคือโทนมืด จนกว่าผู้ชมจะกดเปลี่ยนเอง */
@@ -298,7 +300,7 @@
           (techs ? '<ul class="tech-row">' + techs + '</ul>' : '') +
           '<div class="hero-cta">' +
             '<a class="btn primary" href="#featured">' + esc(u('ctaFeatured')) + icon('arrow', 16) + '</a>' +
-            '<a class="btn" href="#apps">' + icon('phone_app', 16) + esc(u('ctaApps')) + '</a>' +
+            '<a class="btn" href="#app-hr-app">' + icon('phone_app', 16) + esc(u('ctaApps')) + '</a>' +
             '<button type="button" class="btn ghost" data-action="print">' + icon('download', 16) + esc(u('ctaPdf')) + '</button>' +
           '</div>' +
         '</div>' +
@@ -338,7 +340,12 @@
         '<div class="arch-col"><p class="arch-label">' + esc(u('archUsers')) + '</p>' + nodes(A.users) + '</div>' +
         links(A.linksIn) +
         '<div class="arch-core"><h3>' + esc(t(core.title)) + '</h3><p class="core-sub">' + esc(u('archCoreSub')) + '</p>' +
-          '<div class="core-chips">' + (core.chips || []).map(function (c) { return '<span>' + esc(t(c)) + '</span>'; }).join('') + '</div>' +
+          '<div class="core-chips">' + (core.chips || []).map(function (c) {
+            /* กดชิปแล้วเลื่อนไปหมวดผลงานของระบบนั้น */
+            return c.to
+              ? '<a href="#' + attr(c.to) + '">' + esc(t(c)) + icon('arrow', 14) + '</a>'
+              : '<span>' + esc(t(c)) + '</span>';
+          }).join('') + '</div>' +
         '</div>' +
         links(A.linksOut) +
         '<div class="arch-col"><p class="arch-label">' + esc(u('archServices')) + '</p>' + nodes(A.services) + '</div>' +
@@ -355,30 +362,93 @@
     return '<ul class="ticks">' + list(arr).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
   }
 
+  /* การ์ดงาน 1 ชิ้น: กว้างเต็มแถวเสมอ อ่านจากบนลงล่าง (หัว → โจทย์/ผลลัพธ์ → ขั้นตอน → ภาพ → ปุ่มขยาย) */
+  function featureCard(f, tone) {
+    var details = list(f.details);
+    var flow = list(f.flow);
+    var more = '<details class="more"><summary>' + icon('chevron', 16) + esc(u('moreLabel')) + '</summary><div class="more-body">' +
+        '<h5 class="more-h">' + esc(u('solution')) + '</h5>' + ticks(f.solution) +
+        (details.length ? '<h5 class="more-h">' + esc(u('details')) + '</h5>' + ticks(f.details) : '') +
+      '</div></details>';
+    return '<article class="feature card reveal tone-' + attr(tone || TONES[f.id] || 'indigo') + '" id="f-' + attr(f.id) + '">' +
+      '<div class="feature-head">' +
+        '<span class="feature-icon">' + icon(f.icon, 24) + '</span>' +
+        '<div><p class="kicker">' + esc(t(f.kicker)) + '</p><h4 class="feature-title">' + esc(t(f.title)) + '</h4></div>' +
+        (f.metric ? '<div class="feature-metric"><b>' + esc(f.metric.value) + '</b><span>' + esc(t(f.metric.label)) + '</span></div>' : '') +
+      '</div>' +
+      '<ul class="tags">' + (f.tags || []).map(versionTag).join('') + '</ul>' +
+      '<div class="psr">' +
+        '<div class="problem"><h5>' + esc(u('problem')) + '</h5><p>' + esc(t(f.problem)) + '</p></div>' +
+        '<div class="result"><h5>' + icon('check', 15) + esc(u('result')) + '</h5>' + ticks(f.result) + '</div>' +
+      '</div>' +
+      (flow.length
+        ? '<div class="flow-wrap"><h5>' + esc(t(f.flowTitle)) + '</h5><ol class="flow">' + flow.map(function (s, i) {
+            /* ตัดบรรทัดเฉพาะที่ช่องว่าง ไม่ให้คำไทยขาดกลางคำ เช่น ผู้|อนุมัติ */
+            var words = String(s).split(' ').map(function (w) { return '<span class="nw">' + esc(w) + '</span>'; }).join(' ');
+            return '<li><b>' + (i + 1) + '</b><span>' + words + '</span></li>';
+          }).join('') + '</ol></div>'
+        : '') +
+      (f.shots && f.shots.length ? '<div class="feature-shots">' + gallery('f-' + f.id, f.shots, 'browser') + '</div>' : '') +
+      more +
+    '</article>';
+  }
+
+  /* แอปมือถือใช้การ์ดหน้าตาเดียวกับงานอื่น อยู่ในหมวดของระบบที่แอปต่ออยู่ */
+  function appCard(a, tone) {
+    var meta = (a.meta || []).map(function (m) { return '<li>' + esc(t(m)) + '</li>'; }).join('');
+    var link = a.link ? '<a class="ext" href="' + attr(a.link.href) + '" target="_blank" rel="noopener">' + esc(a.link.label) + icon('external', 15) + '</a>' : '';
+    var note = t(a.note) ? '<p class="note">' + icon('info', 15) + '<span>' + esc(t(a.note)) + '</span></p>' : '';
+    return '<article class="feature app-card card reveal tone-' + attr(tone || 'indigo') + '" id="app-' + attr(a.id) + '">' +
+      '<div class="feature-head">' +
+        '<span class="feature-icon">' + icon('phone_app', 24) + '</span>' +
+        '<div><p class="kicker">' + esc(u('appKicker')) + '</p><h4 class="feature-title">' + esc(t(a.name)) + '</h4></div>' +
+      '</div>' +
+      '<ul class="tags">' + meta + '</ul>' +
+      '<div class="psr">' +
+        '<div class="problem"><h5>' + esc(u('appDesc')) + '</h5><p>' + esc(t(a.desc)) + '</p>' + link + note + '</div>' +
+        '<div class="result"><h5>' + icon('check', 15) + esc(u('appFeatures')) + '</h5>' + ticks(a.features) + '</div>' +
+      '</div>' +
+      '<div class="feature-shots">' + gallery(a.id, a.shots, 'phone') + '</div>' +
+    '</article>';
+  }
+
   function renderFeatured() {
-    var html = (P.featured || []).map(function (f) {
-      var details = list(f.details);
-      var more = '<details class="more"><summary>' + icon('chevron', 16) + esc(u('moreLabel')) + '</summary><div class="more-body">' +
-          '<h4 class="more-h">' + esc(u('solution')) + '</h4>' + ticks(f.solution) +
-          (details.length ? '<h4 class="more-h">' + esc(u('details')) + '</h4>' + ticks(f.details) : '') +
-        '</div></details>';
-      var tone = 'tone-' + (TONES[f.id] || 'indigo');
-      return '<article class="feature card reveal ' + tone + (f.wide ? ' wide' : '') + '" id="f-' + attr(f.id) + '">' +
-        '<div class="feature-head">' +
-          '<span class="feature-icon">' + icon(f.icon, 24) + '</span>' +
-          '<div><p class="kicker">' + esc(t(f.kicker)) + '</p><h3>' + esc(t(f.title)) + '</h3></div>' +
-          (f.metric ? '<div class="feature-metric"><b>' + esc(f.metric.value) + '</b><span>' + esc(t(f.metric.label)) + '</span></div>' : '') +
-        '</div>' +
-        '<ul class="tags">' + (f.tags || []).map(versionTag).join('') + '</ul>' +
-        '<div class="psr">' +
-          '<div class="problem"><h4>' + esc(u('problem')) + '</h4><p>' + esc(t(f.problem)) + '</p></div>' +
-          '<div class="result"><h4>' + icon('check', 15) + esc(u('result')) + '</h4>' + ticks(f.result) + '</div>' +
-        '</div>' +
-        (f.shots && f.shots.length ? '<div class="feature-shots">' + gallery('f-' + f.id, f.shots, 'browser') + '</div>' : '') +
-        more +
-      '</article>';
+    var byId = {}, apps = {};
+    (P.featured || []).forEach(function (f) { byId[f.id] = f; });
+    (P.apps || []).forEach(function (a) { apps[a.id] = a; });
+    var groups = P.groups || [];
+
+    var nav = '<nav class="group-nav" aria-label="' + attr(u('groupNav')) + '"><div class="group-nav-inner">' +
+      groups.map(function (g, i) {
+        return '<a href="#' + attr(g.id) + '" data-group="' + attr(g.id) + '" class="tone-' + attr(g.tone) + '">' +
+          '<span class="gn-no">' + (i + 1) + '</span>' + esc(t(g.short || g.title)) + '</a>';
+      }).join('') +
+    '</div></nav>';
+
+    var body = groups.map(function (g, gi) {
+      var cards = (g.items || []).map(function (key) {
+        if (key.indexOf('app:') === 0) {
+          var a = apps[key.slice(4)];
+          return a ? appCard(a, g.tone) : '';
+        }
+        var f = byId[key];
+        return f ? featureCard(f, g.tone) : '';
+      }).filter(Boolean);
+      return '<section class="work-group tone-' + attr(g.tone) + '" id="' + attr(g.id) + '" aria-labelledby="' + attr(g.id) + '-h">' +
+        '<header class="group-head reveal">' +
+          '<span class="group-icon">' + icon(g.icon, 24) + '</span>' +
+          '<div class="group-text">' +
+            '<p class="group-no">' + esc(u('groupLabel')) + ' ' + (gi + 1) + ' / ' + groups.length + '</p>' +
+            '<h3 id="' + attr(g.id) + '-h">' + esc(t(g.title)) + '</h3>' +
+            (t(g.desc) ? '<p class="group-desc">' + esc(t(g.desc)) + '</p>' : '') +
+          '</div>' +
+          '<span class="group-count">' + cards.length + ' ' + esc(u('items')) + '</span>' +
+        '</header>' +
+        '<div class="group-items">' + cards.join('') + '</div>' +
+      '</section>';
     }).join('');
-    $('featuredInner').innerHTML = heading('featured') + '<div class="feature-grid">' + html + '</div>';
+
+    $('featuredInner').innerHTML = heading('featured') + nav + body;
   }
 
   /* ---------- galleries (apps + projects) ---------- */
@@ -393,19 +463,23 @@
       var ar = Number(s.ar) || 1.6;
       var frame = isPhone
         ? '<div class="frame"><img src="' + attr(src) + '" alt="' + attr(cap) + '" loading="lazy" width="720" height="1605"></div>'
-        : '<div class="frame"><div class="bar"><i></i><i></i><i></i>' + (s.title ? '<span>' + esc(s.title) + '</span>' : '') + '</div>' +
+        : '<div class="frame"><div class="bar"><i></i><i></i><i></i>' + (s.title ? '<span>' + esc(s.title) + '</span>' : '') +
+            (s.v ? '<em class="ver"><i class="dot o' + attr(s.v) + '"></i>Odoo ' + esc(s.v) + '</em>' : '') + '</div>' +
           '<img src="' + attr(src) + '" alt="' + attr(cap) + '" loading="lazy" width="' + Math.round(900 * ar) + '" height="900"></div>';
       return '<figure class="shot ' + (isPhone ? 'phone' : 'browser') + '"' + (isPhone ? '' : ' style="--ar:' + ar + '"') + '>' +
         '<button type="button" class="shot-btn" data-lb="' + attr(id) + '" data-i="' + i + '" aria-label="' + attr(u('enlarge') + ': ' + cap) + '">' + frame + '</button>' +
         '<figcaption>' + esc(cap) + '</figcaption></figure>';
     }).join('');
     var n = (shots || []).length;
-    return '<div class="gallery-wrap">' +
-      '<div class="gallery-bar"><span class="count">' + n + ' ' + esc(u('screens')) + '</span>' +
-        '<span class="arrows">' +
-          '<button type="button" class="icon-btn" data-scroll="' + attr(id) + '" data-dir="-1" aria-label="' + attr(u('prev')) + '">' + icon('left', 18) + '</button>' +
-          '<button type="button" class="icon-btn" data-scroll="' + attr(id) + '" data-dir="1" aria-label="' + attr(u('next')) + '">' + icon('right', 18) + '</button>' +
-        '</span></div>' +
+    /* ภาพเดียวไม่ต้องมีแถบนับและปุ่มเลื่อน และแสดงภาพใหญ่ขึ้น */
+    return '<div class="gallery-wrap' + (n === 1 ? ' single' : '') + '">' +
+      (n > 1
+        ? '<div class="gallery-bar"><span class="count">' + n + ' ' + esc(u('screens')) + '</span>' +
+            '<span class="arrows">' +
+              '<button type="button" class="icon-btn" data-scroll="' + attr(id) + '" data-dir="-1" aria-label="' + attr(u('prev')) + '">' + icon('left', 18) + '</button>' +
+              '<button type="button" class="icon-btn" data-scroll="' + attr(id) + '" data-dir="1" aria-label="' + attr(u('next')) + '">' + icon('right', 18) + '</button>' +
+            '</span></div>'
+        : '') +
       '<div class="gallery" id="g-' + attr(id) + '">' + items + '</div>' +
       '</div>';
   }
@@ -419,13 +493,6 @@
       '<div><h3>' + esc(t(x.name)) + '</h3><ul class="meta-list">' + meta + '</ul><p class="desc">' + esc(t(x.desc)) + '</p>' + link + note + '</div>' +
       (feats.length ? '<div class="feat-box">' + ticks(x.features) + '</div>' : '<div></div>') +
       '</div>';
-  }
-
-  function renderApps() {
-    var html = (P.apps || []).map(function (a) {
-      return '<div class="block reveal" id="app-' + attr(a.id) + '">' + infoBlock(a) + gallery(a.id, a.shots, 'phone') + '</div>';
-    }).join('');
-    $('appsInner').innerHTML = heading('apps') + html;
   }
 
   function renderProjects() {
@@ -729,7 +796,6 @@
     renderHero();
     renderOverview();
     renderFeatured();
-    renderApps();
     renderProjects();
     renderApproach();
     renderActivity();
@@ -752,6 +818,7 @@
     } catch (err) { /* file:// บางเบราว์เซอร์ไม่ให้แก้ URL */ }
     var y = window.scrollY;
     renderAll();
+    watchGroups();
     /* หลังสลับภาษา ไม่ต้องเล่นแอนิเมชันซ้ำ */
     Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); });
     window.scrollTo(0, y);
@@ -867,6 +934,29 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     SECTIONS.forEach(function (id) { var s = $(id); if (s) io.observe(s); });
+    watchGroups();
+  }
+
+  /* ไฮไลต์หมวดในแถบเลือกหมวด ตามหมวดที่กำลังอ่าน (วาดใหม่ตอนสลับภาษา จึงผูกใหม่ทุกครั้ง) */
+  var groupIO = null;
+  function watchGroups() {
+    if (!('IntersectionObserver' in window)) return;
+    if (groupIO) groupIO.disconnect();
+    groupIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        Array.prototype.forEach.call(document.querySelectorAll('.group-nav a'), function (a) {
+          var on = a.getAttribute('data-group') === id;
+          a.setAttribute('aria-current', on ? 'true' : 'false');
+          if (on && a.scrollIntoView && a.parentNode.scrollWidth > a.parentNode.clientWidth) {
+            var p = a.parentNode;
+            p.scrollTo({ left: a.offsetLeft - p.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+          }
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.work-group'), function (g) { groupIO.observe(g); });
   }
 
   renderAll();

@@ -53,13 +53,14 @@ window.PORTFOLIO = {
     linksIn: ["REST API", "JSON-RPC", "MCP"],
     core: {
       title: { th: "Odoo 18 · ฐานเดียว 5 บริษัท", en: "Odoo 18 · one database, 5 companies" },
+      /* to = id ของหมวดผลงานที่กดแล้วเลื่อนไปหา */
       chips: [
-        { th: "บัญชี & ภาษีไทย", en: "Accounting & Thai tax" },
-        { th: "เช่า & ขาย", en: "Rental & sales" },
-        { th: "ขนส่ง & คลัง", en: "Logistics & inventory" },
-        { th: "HR & เงินเดือน", en: "HR & payroll" },
-        { th: "AI ตรวจเอกสาร", en: "AI document checks" },
-        { th: "รายงาน QWeb + Jasper", en: "QWeb + Jasper reports" }
+        { th: "เช่า & ขาย", en: "Rental & sales", to: "g-sales" },
+        { th: "ขนส่ง & คลัง", en: "Logistics & inventory", to: "g-logistics" },
+        { th: "บัญชี & ภาษีไทย", en: "Accounting & Thai tax", to: "g-accounting" },
+        { th: "HR & เงินเดือน", en: "HR & payroll", to: "g-hr" },
+        { th: "รายงาน QWeb + Jasper", en: "QWeb + Jasper reports", to: "g-docs" },
+        { th: "AI ตรวจเอกสาร", en: "AI document checks", to: "f-ai-docs" }
       ]
     },
     linksOut: ["HTTPS API", "SOAP", "Sheets API"],
@@ -72,6 +73,62 @@ window.PORTFOLIO = {
     legacy: { th: "Odoo 14 · 5 ฐานข้อมูล (ระบบเดิม)", en: "Odoo 14 · 5 databases (legacy)" },
     legacyFlow: { th: "ซิงก์ HR · ยกสินค้า ราคา สต็อก ใบเช่า", en: "HR sync · import products, prices, stock, rental orders" }
   },
+
+  /* ---------------------------------------------------------------------
+     หมวดผลงาน — หน้าเว็บเรียงงานตามลำดับนี้ หมวดละสีเดียว อ่านจากบนลงล่าง
+     items: id ของงานใน featured หรือ "app:<id>" สำหรับแอปมือถือใน apps
+     --------------------------------------------------------------------- */
+  groups: [
+    {
+      id: "g-migration", icon: "refresh", tone: "indigo",
+      title: { th: "ย้ายระบบ Odoo 14 → 18", en: "Odoo 14 → 18 migration" },
+      short: { th: "ย้ายระบบ", en: "Migration" },
+      desc: { th: "โครงการหลักที่ครอบทุกระบบด้านล่าง", en: "The umbrella project behind every system below" },
+      items: ["migration"]
+    },
+    {
+      id: "g-sales", icon: "package", tone: "rose",
+      title: { th: "ขายและเช่า", en: "Sales & rental" },
+      short: { th: "ขายและเช่า", en: "Sales & rental" },
+      desc: { th: "ธุรกิจหลักของกลุ่ม คือเช่าอุปกรณ์ก่อสร้าง ตั้งแต่ใบเสนอราคาจนคืนเงินประกัน", en: "The group's core business — construction equipment rental, from quotation to deposit refund" },
+      items: ["rental", "debt"]
+    },
+    {
+      id: "g-logistics", icon: "truck", tone: "sky",
+      title: { th: "ขนส่ง", en: "Logistics" },
+      short: { th: "ขนส่ง", en: "Logistics" },
+      desc: { th: "ส่งของและรับคืนอุปกรณ์เช่าทุกวัน: จองรถ ติดตาม GPS แอปคนขับ และตรวจค่าเที่ยว", en: "Daily deliveries and pick-ups: truck booking, GPS tracking, the driver app and trip pay checks" },
+      items: ["transport", "fraud", "app:driver-app"]
+    },
+    {
+      id: "g-accounting", icon: "file", tone: "amber",
+      title: { th: "บัญชีและภาษี", en: "Accounting & tax" },
+      short: { th: "บัญชีและภาษี", en: "Accounting & tax" },
+      desc: { th: "กฎภาษีไทยที่ Odoo มาตรฐานไม่มี และให้ AI ช่วยตรวจเอกสารบัญชี", en: "Thai tax rules standard Odoo lacks, and AI checks on accounting documents" },
+      items: ["tax", "ai-docs"]
+    },
+    {
+      id: "g-hr", icon: "users", tone: "violet",
+      title: { th: "บุคคลและเงินเดือน", en: "HR & payroll" },
+      short: { th: "HR และเงินเดือน", en: "HR & payroll" },
+      desc: { th: "ระบบ HR บน Odoo 18 และแอปมือถือที่พนักงานทุกบริษัทใช้", en: "HR on Odoo 18 and the mobile app every employee uses" },
+      items: ["hr", "app:hr-app"]
+    },
+    {
+      id: "g-docs", icon: "printer", tone: "emerald",
+      title: { th: "เอกสารและการพิมพ์", en: "Documents & printing" },
+      short: { th: "เอกสารและการพิมพ์", en: "Documents & printing" },
+      desc: { th: "แบบฟอร์มที่ตรงกับกระดาษเดิมของบริษัท และสั่งพิมพ์ข้ามสาขา", en: "Templates that match the company's paper forms, and printing across branches" },
+      items: ["reports", "print"]
+    },
+    {
+      id: "g-platform", icon: "server", tone: "slate",
+      title: { th: "AI เชื่อมระบบ และเซิร์ฟเวอร์", en: "AI, integrations & servers" },
+      short: { th: "AI และระบบ", en: "AI & platform" },
+      desc: { th: "ผู้ช่วย AI สำหรับพนักงาน การเชื่อมต่อรอบ Odoo และเซิร์ฟเวอร์ที่ทุกระบบทำงานอยู่", en: "An AI assistant for staff, integrations around Odoo, and the servers everything runs on" },
+      items: ["ai-it", "integration", "devops"]
+    }
+  ],
 
   featured: [
     {
@@ -129,7 +186,7 @@ window.PORTFOLIO = {
         ]
       },
       shots: [
-        { src: "o18-home.jpg", ar: 1.94, cap: { th: "หน้ารวมแอป Odoo 18 ภาษาไทย พร้อมแอปที่ทำเอง: ขนส่ง จองคิวรถ ออฟฟิศ 3D เชื่อมสเปรดชีต ปล่อยเช่าระบบ ระบบบุคคล", en: "Odoo 18 home in Thai with custom apps: transport, vehicle booking, 3D office, spreadsheet sync, system rental, HR" } }
+        { src: "o18-home.jpg", ar: 1.94, v: "18", cap: { th: "หน้ารวมแอป Odoo 18 ภาษาไทย พร้อมแอปที่ทำเอง: ขนส่ง จองคิวรถ ออฟฟิศ 3D เชื่อมสเปรดชีต ปล่อยเช่าระบบ ระบบบุคคล", en: "Odoo 18 home in Thai with custom apps: transport, vehicle booking, 3D office, spreadsheet sync, system rental, HR" } }
       ]
     },
     {
@@ -185,9 +242,10 @@ window.PORTFOLIO = {
         ]
       },
       shots: [
-        { src: "o18-payroll-policy.jpg", ar: 1.94, cap: { th: "นโยบายเงินเดือนที่มีวันมีผล: ตัวหาร ชั่วโมงงาน พักเที่ยง กฎการหัก", en: "Dated payroll policy: divisors, work hours, lunch break, deduction rules" } },
-        { src: "o18-tax-brackets.jpg", ar: 1.94, cap: { th: "ขั้นบันไดภาษีตั้งค่าได้ในหน้าจอ ไม่ต้องแก้โค้ด", en: "Progressive tax brackets set on screen, no code changes" } },
-        { src: "o18-leave-form.jpg", ar: 1.94, cap: { th: "ใบลาของพนักงานสาธิต: ข้อมูลพนักงาน ช่วงลา การอนุมัติ ไฟล์แนบ", en: "Leave request of the demo employee: employee, period, approval, attachment" } }
+        { src: "o18-payroll-menu.jpg", ar: 2.09, v: "18", cap: { th: "เมนูเงินเดือนของระบบบุคคล: รอบเงินเดือน ภ.ง.ด.1 ประกันสังคม ลงบัญชี 50 ทวิ (เบลอยอดเงิน)", en: "Payroll menu of the HR app: pay cycles, PND.1, social security, journal entries, 50 Tawi (amounts blurred)" } },
+        { src: "o18-payroll-policy.jpg", ar: 1.94, v: "18", cap: { th: "นโยบายเงินเดือนที่มีวันมีผล: ตัวหาร ชั่วโมงงาน พักเที่ยง กฎการหัก", en: "Dated payroll policy: divisors, work hours, lunch break, deduction rules" } },
+        { src: "o18-tax-brackets.jpg", ar: 1.94, v: "18", cap: { th: "ขั้นบันไดภาษีตั้งค่าได้ในหน้าจอ ไม่ต้องแก้โค้ด", en: "Progressive tax brackets set on screen, no code changes" } },
+        { src: "o18-leave-form.jpg", ar: 1.94, v: "18", cap: { th: "ใบลาของพนักงานสาธิต: ข้อมูลพนักงาน ช่วงลา การอนุมัติ ไฟล์แนบ", en: "Leave request of the demo employee: employee, period, approval, attachment" } }
       ]
     },
     {
@@ -243,14 +301,14 @@ window.PORTFOLIO = {
         ]
       },
       shots: [
-        { src: "o18-print-menu.jpg", ar: 1.94, cap: { th: "ปุ่มพิมพ์ในเอกสาร Odoo 18 มีเมนู \"สั่งไปยังเครื่องพิมพ์สาขา\"", en: "Every print menu in Odoo 18 gets \"Send to branch printer\"" } },
-        { src: "o18-print-dialog.jpg", ar: 1.94, cap: { th: "เลือกแบบฟอร์มและสาขาปลายทาง (Odoo 18)", en: "Choose the template and destination branch (Odoo 18)" } },
-        { src: "print-o14-dialog.jpg", ar: 2.85, cap: { th: "Odoo 14: เลือกเครื่องพิมพ์ของสาขาและจำนวนชุด (เบลอชื่อเครื่อง)", en: "Odoo 14: pick the branch printer and copies (PC names blurred)" } },
+        { src: "o18-print-menu.jpg", ar: 1.94, v: "18", cap: { th: "ปุ่มพิมพ์ในเอกสาร Odoo 18 มีเมนู \"สั่งไปยังเครื่องพิมพ์สาขา\"", en: "Every print menu in Odoo 18 gets \"Send to branch printer\"" } },
+        { src: "o18-print-dialog.jpg", ar: 1.94, v: "18", cap: { th: "เลือกแบบฟอร์มและสาขาปลายทาง (Odoo 18)", en: "Choose the template and destination branch (Odoo 18)" } },
+        { src: "print-o14-dialog.jpg", ar: 2.85, v: "14", cap: { th: "Odoo 14: เลือกเครื่องพิมพ์ของสาขาและจำนวนชุด (เบลอชื่อเครื่อง)", en: "Odoo 14: pick the branch printer and copies (PC names blurred)" } },
         { src: "print-sender.jpg", ar: 1.37, title: "NPD Print Sender", cap: { th: "NPD Print Sender: ส่งไฟล์จากคอมเครื่องไหนก็ได้ไปพิมพ์ที่สาขา (ข้อมูลจำลอง)", en: "NPD Print Sender: send files from any PC to a branch printer (mock data)" } },
         { src: "print-agent-status.jpg", ar: 1.32, title: "NPD Print Agent", cap: { th: "NPD Print Agent ที่คอมสาขา: เชื่อมหลายฐานพร้อมกัน ดูงานพิมพ์ล่าสุด (เบลอชื่อฐาน)", en: "NPD Print Agent on a branch PC: several databases at once, recent jobs (database names blurred)" } },
         { src: "print-agent-enroll.jpg", ar: 1.32, title: "NPD Print Agent", cap: { th: "ลงทะเบียนคอมสาขาครั้งแรก: เลือกสาขา ตั้งชื่อเครื่อง", en: "First-time enrolment: pick the branch and name the PC" } },
-        { src: "o18-printers.jpg", ar: 1.94, cap: { th: "เครื่องพิมพ์ 73 เครื่องจากทุกสาขา พร้อมสถานะออนไลน์ (เบลอชื่อคอม)", en: "73 printers across branches with online status (PC names blurred)" } },
-        { src: "o18-print-agents.jpg", ar: 1.94, cap: { th: "คอมสาขา 27 เครื่อง: การอนุมัติ ติดต่อล่าสุด รุ่นโปรแกรม", en: "27 branch PCs: approval, last contact, program version" } }
+        { src: "o18-printers.jpg", ar: 1.94, v: "18", cap: { th: "เครื่องพิมพ์ 73 เครื่องจากทุกสาขา พร้อมสถานะออนไลน์ (เบลอชื่อคอม)", en: "73 printers across branches with online status (PC names blurred)" } },
+        { src: "o18-print-agents.jpg", ar: 1.94, v: "18", cap: { th: "คอมสาขา 27 เครื่อง: การอนุมัติ ติดต่อล่าสุด รุ่นโปรแกรม", en: "27 branch PCs: approval, last contact, program version" } }
       ]
     },
     {
@@ -287,9 +345,9 @@ window.PORTFOLIO = {
       },
       details: { th: [], en: [] },
       shots: [
-        { src: "o18-booking.jpg", ar: 1.94, cap: { th: "รายการจองคิวรถ: เที่ยวไป-กลับ ประเภทการจัดส่ง สาขา (เบลอชื่อลูกค้า ที่อยู่ และทะเบียนรถ)", en: "Vehicle bookings: round trips, delivery type, branch (customers, addresses and plates blurred)" } },
-        { src: "o18-gps.jpg", ar: 1.94, cap: { th: "GPS ติดตามรถ: สถานะ ความเร็ว เลขไมล์ เครื่องยนต์ (เบลอทะเบียนและพิกัด)", en: "GPS tracking: status, speed, mileage, engine (plates and coordinates blurred)" } },
-        { src: "o18-transport-dashboard.jpg", ar: 1.94, cap: { th: "แดชบอร์ดรายได้/เที่ยววิ่ง/การจอง (เบลอยอดเงินและชื่อคนขับ)", en: "Revenue / trips / bookings dashboard (amounts and driver names blurred)" } }
+        { src: "o18-booking.jpg", ar: 1.94, v: "18", cap: { th: "รายการจองคิวรถ: เที่ยวไป-กลับ ประเภทการจัดส่ง สาขา (เบลอชื่อลูกค้า ที่อยู่ และทะเบียนรถ)", en: "Vehicle bookings: round trips, delivery type, branch (customers, addresses and plates blurred)" } },
+        { src: "o18-gps.jpg", ar: 1.94, v: "18", cap: { th: "GPS ติดตามรถ: สถานะ ความเร็ว เลขไมล์ เครื่องยนต์ (เบลอทะเบียนและพิกัด)", en: "GPS tracking: status, speed, mileage, engine (plates and coordinates blurred)" } },
+        { src: "o18-transport-dashboard.jpg", ar: 1.94, v: "18", cap: { th: "แดชบอร์ดรายได้/เที่ยววิ่ง/การจอง (เบลอยอดเงินและชื่อคนขับ)", en: "Revenue / trips / bookings dashboard (amounts and driver names blurred)" } }
       ]
     },
     {
@@ -333,8 +391,7 @@ window.PORTFOLIO = {
         ]
       },
       shots: [
-        { src: "o18-jasper-leave.jpg", ar: 1.94, cap: { th: "ใบลา NPD/HR.03 จาก JasperReports บน Odoo 18 (ข้อมูลพนักงานสาธิต)", en: "Leave form NPD/HR.03 rendered by JasperReports on Odoo 18 (demo employee)" } },
-        { src: "o18-print-menu.jpg", ar: 1.94, cap: { th: "เมนูพิมพ์ในเอกสาร: เลือกแบบฟอร์ม หรือส่งไปพิมพ์ที่สาขา", en: "Print menu on a document: pick a template, or send it to a branch printer" } }
+        { src: "o18-jasper-leave.jpg", ar: 1.94, v: "18", cap: { th: "ใบลา NPD/HR.03 จาก JasperReports บน Odoo 18 (ข้อมูลพนักงานสาธิต)", en: "Leave form NPD/HR.03 rendered by JasperReports on Odoo 18 (demo employee)" } },
       ]
     },
     {
@@ -429,7 +486,7 @@ window.PORTFOLIO = {
         ]
       },
       shots: [
-        { src: "o18-ai-it.jpg", ar: 1.94, cap: { th: "แท็บตัวช่วย AI-IT ในกล่องข้อความ: เลือกหัวข้อปัญหาแล้วคุยกับผู้ช่วย", en: "AI-IT tab in the messaging menu: pick a topic, then chat with the assistant" } }
+        { src: "o18-ai-it.jpg", ar: 1.94, v: "18", cap: { th: "แท็บตัวช่วย AI-IT ในกล่องข้อความ: เลือกหัวข้อปัญหาแล้วคุยกับผู้ช่วย", en: "AI-IT tab in the messaging menu: pick a topic, then chat with the assistant" } }
       ]
     },
     {
@@ -503,39 +560,103 @@ window.PORTFOLIO = {
     {
       id: "rental",
       icon: "package",
-      kicker: { th: "เช่า · ขาย · หนี้", en: "Rental · sales · receivables" },
-      title: { th: "งานเช่า ขาย และติดตามหนี้", en: "Rental, sales and debt tracking" },
-      metric: { value: "63", label: { th: "โมดูลหมวดนี้", en: "modules in this area" } },
-      tags: ["Odoo 14", "Odoo 18", "Python"],
+      kicker: { th: "เช่า · ขาย · ทุกสาขา", en: "Rental · sales · every branch" },
+      title: { th: "ระบบเช่าอุปกรณ์ครบวงจร ตั้งแต่ใบเสนอราคาถึงคืนเงินประกัน", en: "End-to-end equipment rental, from quotation to deposit refund" },
+      metric: { value: "3,000+", label: { th: "ใบเช่าต่อเดือน (พ.ย. 2569)", en: "rental orders a month (Nov 2026)" } },
+      tags: ["Odoo 14", "Odoo 18", "Python", "PostgreSQL", "JasperReports"],
       problem: {
-        th: "ธุรกิจเช่าอุปกรณ์มีขั้นตอนเฉพาะ ทั้งสถานะการเช่า เงินประกัน ค่าปรับของหาย/ชำรุด และหนี้ที่ต้องทยอยชำระ",
-        en: "Equipment rental has its own workflow: rental status, deposits, lost/damaged penalties and debts paid in installments."
+        th: "ใบเช่า 1 ใบมีหลายขั้นที่ Odoo มาตรฐานไม่มี ทั้งเงินประกัน การส่งและรับคืนของ ของหายหรือชำรุด หนี้ส่วนต่าง และสถานะที่ต้องเปลี่ยนตามวันครบกำหนด ทุกสาขาต้องทำแบบเดียวกัน",
+        en: "A rental order goes through steps standard Odoo doesn't have — deposits, delivery and pick-up, lost or damaged items, the balance owed, and a status that moves with the due date — and every branch must run it the same way."
+      },
+      flowTitle: { th: "เส้นทางของใบเช่า 1 ใบในระบบ", en: "The life of one rental order" },
+      flow: {
+        th: ["ใบเสนอราคา + ผู้อนุมัติ", "ใบสั่งเช่า + เงินประกัน", "ตัดสต๊อก + จองรถส่ง", "ระหว่างเช่า: ใกล้ครบ / เกินกำหนด", "รับคืน: ครบ / หาย / ชำรุด", "แจ้งหนี้ส่วนต่าง + รับชำระ", "คืนเงินประกัน → ปิดบิล"],
+        en: ["Quotation + approver", "Rental order + deposit", "Stock out + truck booking", "In rent: nearly due / overdue", "Return: complete / lost / damaged", "Bill the difference + collect", "Refund deposit → close"]
+      },
+      result: {
+        th: [
+          "สถานะการเช่าเปลี่ยนเองตามวันที่และการชำระเงิน: ทำราคา → อยู่ระหว่างการเช่า → ใกล้ครบกำหนด → ครบกำหนด → เกินกำหนด → ปิดบิล",
+          "ราคาเช่าบน Odoo 18 ตรงกับ Odoo 14 ทุกบรรทัด และรายการราคาแยกบริษัท/สาขาตรงกันครบ",
+          "ทดสอบครบวงจรบน Odoo 18 แล้ว ตั้งแต่ใบเสนอราคาจนถึงคืนเงินประกัน"
+        ],
+        en: [
+          "Rental status moves by itself with dates and payments: pricing → in rent → nearly due → due → overdue → closed",
+          "Rental prices on Odoo 18 match Odoo 14 on every line, and pricelists per company/branch match in full",
+          "Tested end to end on Odoo 18, from quotation to deposit refund"
+        ]
       },
       solution: {
         th: [
-          "สถานะการเช่าและการคืนสินค้า ติดตามใบที่ยังคืนไม่ครบ ภาพรวมสต็อกเช่าแยกสาขา",
-          "คืนเงินประกันพร้อมสถานะ รอหัก / รอคืน / คืนแล้ว และกันการคืนซ้ำ",
-          "สรุปหนี้ลูกค้าอัตโนมัติพร้อมหนังสือแจ้งชำระ และรับชำระหนี้แบบแบ่งงวด",
-          "ค่าคอมมิชชั่นพร้อมขั้นอนุมัติ แคมเปญส่งฟรีตามระยะทาง และอนุมัติค่าขนส่งพิเศษ"
+          "ใบเสนอราคาต้องมีข้อมูลลูกค้าครบ (เลขผู้เสียภาษี สาขา ดึงจากกรมสรรพากรได้) ก่อนแปลงเป็นใบสั่ง และเลือกผู้อนุมัติตามสาขา",
+          "แยกใบเช่ากับใบขาย ใบขายเลือกสินค้าปกติหรือขายตามสภาพ ราคาตามรายการราคาของแต่ละบริษัทและสาขา",
+          "เงินประกันออกเป็นเอกสารแยกผูกกับใบเช่า ติดตามการคืน 4 ขั้น: ลูกค้ายังไม่คืนสินค้า → สาขายังไม่สร้างการคืนเงิน → รอการเงินคืนเงิน → เสร็จสิ้น",
+          "ตัดและคืนสต๊อกอัตโนมัติ ของหายหรือชำรุดแยกเข้าคลังเฉพาะ แล้วดึงเป็นรายการค่าปรับในใบแจ้งหนี้",
+          "รายงานภาพรวมสต็อกเช่าแยกสาขา และตรวจใบส่งของที่ยังรับคืนไม่ครบ",
+          "เอกสารเช่าทั้งชุดเป็น Jasper: ใบเสนอราคา สัญญาเช่า ใบกำกับการเช่า ใบคืนการเช่า ใบแจ้งหนี้ค่าปรับ/ส่วนต่าง และใบเสร็จ"
         ],
         en: [
-          "Rental and return status, tracking of incomplete returns, rental stock overview by branch",
-          "Deposit refunds with statuses (to deduct / to refund / refunded) and protection against double refunds",
-          "Automatic customer debt summaries with payment notices, and installment payments",
-          "Commissions with an approval step, free-shipping campaigns by distance, and approval of special shipping charges"
+          "Quotations need complete customer data (tax ID and branch, fetchable from the Revenue Department) before they become orders, with the approver chosen per branch",
+          "Rental and sales orders are separate; sales lines are regular or as-is stock, priced from each company's and branch's pricelist",
+          "Deposits are a separate document tied to the rental, tracked through 4 refund steps: items not returned → branch has not created the refund → waiting for finance → done",
+          "Stock goes out and comes back automatically; lost or damaged items go to dedicated locations and become penalty lines on the invoice",
+          "Rental stock overview per branch, plus a check for delivery slips not fully returned",
+          "The full set of rental documents in Jasper: quotation, rental contract, rental invoice, return form, penalty/difference invoices and receipts"
         ]
       },
-      result: {
-        th: ["ราคาเช่าใน Odoo 18 คิดแบบถอด VAT ให้ได้ยอดเท่ากับ Odoo 14 ทุกบรรทัด"],
-        en: ["Rental prices on Odoo 18 use the VAT-exclusive method so every line matches Odoo 14"]
-      },
       details: {
-        th: ["ค่าคอมมิชชั่นสาขาใช้ยอดเช่าสุทธิรายเดือน แล้วส่งต่อเข้าสลิปเงินเดือน"],
-        en: ["Branch commissions use net monthly rental revenue and feed into payslips"]
+        th: [
+          "กับดักตอนพอร์ต: บน Odoo 18 สูตรสถานะการเช่าไม่ได้ขึ้นกับการชำระ รับเงินแล้วสถานะไม่ขยับ ระบบเดิมอยู่ได้เพราะมีตัวขับกระจายอยู่หลายจุด จึงรวบมาไว้ที่เดียว ทำงานทั้งตามเวลาและตอนรับชำระ",
+          "ราคาเช่าคิดแบบถอด VAT จากราคารวม เพื่อให้ยอดทุกบรรทัดเท่าระบบเดิม",
+          "ส่วนที่มีอยู่แล้วใน Odoo 14 พอร์ตขึ้น Odoo 18 และเทียบผลให้ตรงกัน ส่วนที่สร้างเองตั้งแต่ Odoo 14 เช่น ตรวจใบที่ยังคืนไม่ครบ ตรวจเงินประกันเบิกเกิน ใบขายตามสภาพ และดึงข้อมูลกรมสรรพากร รวมถึงเครื่องมือยกใบเช่าที่ยังเปิดอยู่มา Odoo 18"
+        ],
+        en: [
+          "Porting gotcha: on Odoo 18 the rental status formula did not depend on payments, so paying did not move it. The old system only worked because several scattered triggers pushed it, so they were consolidated into one that runs on a schedule and on payment",
+          "Rental prices are computed VAT-exclusive from the gross price so every line equals the old system",
+          "Existing Odoo 14 features were ported to Odoo 18 and checked for identical results. Pieces I built myself, starting on Odoo 14, include the incomplete-return check, the deposit over-use check, as-is sales and the Revenue Department lookup — plus the tool that carries open rentals over to Odoo 18"
+        ]
       },
       shots: [
-        { src: "o18-rental-stock.jpg", ar: 1.94, cap: { th: "รายงานภาพรวมสต็อกเช่าแยกสาขา: ตั้งต้น คงเหลือ ถูกเช่า หาย ชำรุด ย้าย", en: "Rental stock overview by branch: opening, on hand, rented, lost, damaged, transfers" } }
+        { src: "o18-rental-stock.jpg", ar: 1.94, v: "18", cap: { th: "รายงานภาพรวมสต็อกเช่าแยกสาขา: ตั้งต้น คงเหลือ ถูกเช่า หาย ชำรุด ย้าย", en: "Rental stock overview by branch: opening, on hand, rented, lost, damaged, transfers" } }
       ]
+    },
+    {
+      id: "debt",
+      icon: "briefcase",
+      kicker: { th: "ขาย · หนี้ · ค่าคอม", en: "Sales · receivables · commissions" },
+      title: { th: "ติดตามหนี้ลูกค้า และค่าคอมมิชชั่นตามยอดเช่า", en: "Customer debt follow-up and rental-based commissions" },
+      tags: ["Odoo 14", "Odoo 18", "QWeb", "Python"],
+      problem: {
+        th: "ลูกค้าบางรายค้างหลายสัญญาและทยอยจ่ายเป็นงวด ฝ่ายขายต้องรู้ยอดค้างรวมทันที และค่าคอมมิชชั่นต้องคิดจากยอดเช่าที่เก็บเงินได้จริง",
+        en: "Some customers owe on several contracts and pay in installments. Sales needed the total outstanding at a glance, and commissions had to follow rental revenue actually collected."
+      },
+      result: {
+        th: [
+          "สรุปหนี้รายลูกค้าอัตโนมัติ พร้อมหนังสือแจ้งให้ชำระหนี้ค้างตามสัญญาเช่า",
+          "ค่าคอมมิชชั่นสาขาคิดจากยอดเช่าสุทธิรายเดือน แล้วส่งเข้าสลิปเงินเดือนเอง"
+        ],
+        en: [
+          "Automatic debt summaries per customer, with a payment notice for overdue rental contracts",
+          "Branch commissions are computed from net monthly rental revenue and land on the payslip by themselves"
+        ]
+      },
+      solution: {
+        th: [
+          "รวมหนี้ลูกค้าจากทุกใบแจ้งหนี้ที่ค้าง และรับชำระหนี้แบบแบ่งงวดพร้อมใบเสร็จ",
+          "ค่าคอมของพนักงานที่ตามหนี้ได้ คิดจากยอดก่อน VAT และต้องผ่านการอนุมัติก่อนจ่าย",
+          "แคมเปญส่งฟรีตามระยะทาง และค่าขนส่งพิเศษที่เป็น 0 หรือต่ำกว่า 30% ของค่าขนส่ง ต้องผ่านการอนุมัติก่อนยืนยันใบสั่งขาย",
+          "ตรวจรายการที่คืนหรือใช้เงินประกันการเช่าเกินยอดที่รับไว้"
+        ],
+        en: [
+          "Debt consolidated from every open invoice, with installment payments and receipts",
+          "Commission for staff who collect debts is based on the pre-VAT amount and needs approval before payout",
+          "Free-delivery campaigns by distance; a special shipping charge of 0 or under 30% of the shipping cost needs approval before the order can be confirmed",
+          "A check for deposit refunds or usage that exceed the deposit received"
+        ]
+      },
+      details: {
+        th: ["ชื่อพนักงานผู้ตามหนี้บันทึกบนใบแจ้งหนี้และใบรับชำระ แล้วระบบ HR ดึงไปคิดค่าคอมเอง ไม่ต้องกรอกซ้ำ"],
+        en: ["The collector's name is stored on the invoice and payment, and the HR system picks it up for commission — no re-entry"]
+      }
     },
     {
       id: "integration",
@@ -837,7 +958,7 @@ window.PORTFOLIO = {
       },
       frame: "browser",
       shots: [
-        { src: "o18-office3d.jpg", ar: 1.94, cap: { th: "สำนักงานใหญ่ในมุมกว้าง: แต่ละห้องคือแผนก (ข้อมูลจริง ใช้มุมกว้างให้ชื่ออ่านไม่ออก)", en: "Head office in wide view — each room is a department (wide angle keeps names unreadable)" } }
+        { src: "o18-office3d.jpg", ar: 1.94, v: "18", cap: { th: "สำนักงานใหญ่ในมุมกว้าง: แต่ละห้องคือแผนก (ข้อมูลจริง ใช้มุมกว้างให้ชื่ออ่านไม่ออก)", en: "Head office in wide view — each room is a department (wide angle keeps names unreadable)" } }
       ]
     },
     {
