@@ -350,13 +350,13 @@ window.PORTFOLIO = {
       },
       solution: {
         th: [
-          "ตรวจสอบการโอน: AI อ่านสลิปแล้วจับคู่กับรายการเดินบัญชีธนาคาร (SCB / กสิกร / กรุงไทย) ที่ดึงจาก Google Sheets",
+          "ตรวจสอบการโอน: AI อ่านสลิปแล้วจับคู่กับรายการเดินบัญชีธนาคารที่ดึงจาก Google Sheets",
           "ใบหัก ณ ที่จ่ายต้องผ่าน AI ก่อนบันทึก: เป็นใบ 50 ทวิจริง ผู้หักและผู้ถูกหักตรง ยอดและอัตราถูก",
           "ลงข้อมูลเคลียร์เงินทดรอง: OCR ภาษาไทยในเครื่อง + AI ร่างรายการ แล้วสร้างใบและหนังสือหัก ณ ที่จ่ายให้",
           "ลงเลขใบกำกับภาษีจากไฟล์แนบ อ่านวันที่โอนจากสลิป และตรวจหมายเหตุการจัดส่ง"
         ],
         en: [
-          "Transfer verification: AI reads the slip and matches it to bank statement lines (SCB / KBank / Krungthai) pulled from Google Sheets",
+          "Transfer verification: AI reads the slip and matches it to bank statement lines pulled from Google Sheets",
           "Withholding certificates must pass AI before saving: a genuine 50 Tawi form, correct payer and payee, correct amount and rate",
           "Advance clearing entry: on-premise Thai OCR + AI drafts the lines, then the system creates the document and the withholding certificate",
           "Tax invoice numbers read from attachments, transfer dates read from slips, delivery remarks checked for meaning"
@@ -435,13 +435,13 @@ window.PORTFOLIO = {
     {
       id: "fraud",
       icon: "shield",
-      kicker: { th: "AI · ขนส่ง", en: "AI · logistics" },
-      title: { th: "ตรวจความผิดปกติของเที่ยวจัดส่ง", en: "Anomaly checks on delivery trips" },
+      kicker: { th: "ขนส่ง · ตรวจอัตโนมัติ", en: "Logistics · automatic checks" },
+      title: { th: "ตรวจความถูกต้องของค่าเที่ยวคนขับอัตโนมัติ", en: "Automatic checks on driver trip pay" },
       metric: { value: "14", label: { th: "กฎ + สรุปด้วย AI", en: "rules + AI summary" } },
       tags: ["Odoo 18", "Python", "AI"],
       problem: {
-        th: "ค่าเที่ยวและเบี้ยเลี้ยงคนขับขึ้นกับระยะทางและแก้มือได้ ทำให้จ่ายผิดได้โดยไม่มีใครเห็น",
-        en: "Driver trip pay and allowances depend on distance and could be edited by hand, so wrong payments went unnoticed."
+        th: "ค่าเที่ยวและเบี้ยเลี้ยงคนขับขึ้นกับระยะทางและเงื่อนไขหลายข้อ ถ้าตรวจด้วยคนทุกเที่ยวจะช้าและพลาดได้ง่าย",
+        en: "Driver trip pay and allowances depend on distance and several conditions; checking every trip by hand is slow and error-prone."
       },
       solution: {
         th: [
@@ -456,16 +456,13 @@ window.PORTFOLIO = {
         ]
       },
       result: {
-        th: ["ตรวจแล้ว 3,079 เที่ยว (ณ 8 ธ.ค. 2569)", "ปิดช่องที่ API ภายนอกเขียนค่าเที่ยวได้ตรง ๆ", "ข้อมูลที่ผ่านการตรวจไหลต่อไปคิดเงินเดือน"],
-        en: ["3,079 trips checked (as of 8 Dec 2026)", "Closed a gap where an external API could write trip pay directly", "Only checked trips flow on into payroll"]
+        th: ["ตรวจแล้ว 3,079 เที่ยว (ณ 8 ธ.ค. 2569)", "ค่าเที่ยวยึดตามคำสั่งขนส่งเสมอ แก้ได้เฉพาะผู้ได้รับสิทธิ์และมีประวัติ", "ข้อมูลที่ผ่านการตรวจไหลต่อไปคิดเงินเดือน"],
+        en: ["3,079 trips checked (as of 8 Dec 2026)", "Trip pay always follows the shipping order; only authorised users can override, with a history", "Only checked trips flow on into payroll"]
       },
       details: {
         th: ["AI ช่วยเขียนสรุปความผิดปกติให้คนตรวจอ่านง่าย ส่วนการตัดสินใช้กฎที่ตรวจสอบได้"],
         en: ["AI writes a readable summary for reviewers; the decision itself comes from auditable rules"]
-      },
-      shots: [
-        { src: "o18-fraud-check.jpg", ar: 1.94, cap: { th: "ผลตรวจรายเที่ยว: สรุปสั้น คะแนนความเสี่ยง ระดับที่ AI ให้ (เบลอชื่อคนขับและลูกค้า)", en: "Per-trip results: short summary, risk score, AI severity (driver and customer names blurred)" } }
-      ]
+      }
     },
     {
       id: "tax",
@@ -518,13 +515,13 @@ window.PORTFOLIO = {
         th: [
           "สถานะการเช่าและการคืนสินค้า ติดตามใบที่ยังคืนไม่ครบ ภาพรวมสต็อกเช่าแยกสาขา",
           "คืนเงินประกันพร้อมสถานะ รอหัก / รอคืน / คืนแล้ว และกันการคืนซ้ำ",
-          "สรุปหนี้ลูกค้าอัตโนมัติพร้อมหนังสือทวงถาม และชำระหนี้ตามคำสั่งศาลแบบแบ่งงวด",
+          "สรุปหนี้ลูกค้าอัตโนมัติพร้อมหนังสือแจ้งชำระ และรับชำระหนี้แบบแบ่งงวด",
           "ค่าคอมมิชชั่นพร้อมขั้นอนุมัติ แคมเปญส่งฟรีตามระยะทาง และอนุมัติค่าขนส่งพิเศษ"
         ],
         en: [
           "Rental and return status, tracking of incomplete returns, rental stock overview by branch",
           "Deposit refunds with statuses (to deduct / to refund / refunded) and protection against double refunds",
-          "Automatic customer debt summaries with dunning letters, and court-ordered installment payments",
+          "Automatic customer debt summaries with payment notices, and installment payments",
           "Commissions with an approval step, free-shipping campaigns by distance, and approval of special shipping charges"
         ]
       },
@@ -844,15 +841,6 @@ window.PORTFOLIO = {
       ]
     },
     {
-      id: "loan",
-      name: { th: "ระบบสินเชื่อ (Odoo 18 ฐานแยก)", en: "Loan management (separate Odoo 18 database)" },
-      meta: ["Python · Odoo 18", { th: "ฐานข้อมูลแยก", en: "Separate database" }],
-      desc: {
-        th: "จัดการสัญญาสินเชื่อ ดอกเบี้ยรายเดือนหรือรายปีตามประเภทสัญญา ดอกเบี้ยล่าช้า และแนบหลักฐานได้หลายไฟล์",
-        en: "Loan contracts with monthly or yearly interest by contract type, late interest, and multiple evidence attachments."
-      }
-    },
-    {
       id: "stock-count",
       name: { th: "แอปนับสต็อกด้วยกล้อง (ต้นแบบ)", en: "Camera stock counter (prototype)" },
       meta: ["Expo / React Native", "FastAPI · OpenCV"],
@@ -884,6 +872,19 @@ window.PORTFOLIO = {
     { when: { th: "ต.ค. 2569", en: "Oct 2026" }, text: { th: "รวมลูกค้าซ้ำ 2,589 รายการ · ลงผังบัญชีรวม 5 บริษัท · เริ่มโปรเจกต์ HomeHQ", en: "Merged 2,589 duplicate customers · loaded the combined 5-company chart of accounts · started HomeHQ" } },
     { when: { th: "พ.ย. 2569", en: "Nov 2026" }, text: { th: "ยกสต๊อกจาก Odoo 14 ตามสาขา · อัปเกรดเซิร์ฟเวอร์ · เงินเดือน Odoo 18 ตรงกับระบบเดิมระดับสตางค์", en: "Imported stock from Odoo 14 by branch · server upgrade · Odoo 18 payroll matching the old system to the satang" } },
     { when: { th: "ธ.ค. 2569", en: "Dec 2026" }, text: { th: "แอป HR 2.0.2 ส่งขึ้นร้านค้า · ตัวเชื่อม MCP ชุดเขียน · เตรียมเปิดใช้ Odoo 18 เต็มรูปแบบ 1 ม.ค. 2570", en: "HR app 2.0.2 submitted to the stores · MCP write connector · preparing full Odoo 18 go-live on 1 Jan 2027" } }
+  ],
+
+  approach: [
+    { icon: "chat", t: { th: "เริ่มจากคนใช้งานจริง", en: "Start with the people who use it" },
+      d: { th: "คุยกับฝ่ายบัญชี HR ขนส่ง และสาขา แล้วสรุปโจทย์เป็นขั้นตอนที่ตรวจได้ก่อนลงมือเขียน", en: "Talk to accounting, HR, logistics and branch staff, then turn the request into steps that can be checked before writing code." } },
+    { icon: "layers", t: { th: "ทดสอบก่อนขึ้นจริงทุกครั้ง", en: "Test before every release" },
+      d: { th: "ขึ้นฐานสาธิต → ฐานทดสอบ → ฐานจริง และสำรองข้อมูลก่อนแก้ระบบทุกครั้ง", en: "Demo database → test database → production, with a backup before every change." } },
+    { icon: "check", t: { th: "เทียบกับข้อมูลจริง", en: "Prove it against real data" },
+      d: { th: "เทียบผลกับระบบเดิมระดับสตางค์ เช่น เงินเดือนและราคาเช่า ก่อนให้ผู้ใช้เปิดใช้", en: "Compare results with the old system to the satang — payroll, rental prices — before users switch over." } },
+    { icon: "file", t: { th: "ทำเอกสารให้คนใช้ต่อได้", en: "Document it so others can run it" },
+      d: { th: "คู่มือผู้ใช้ คู่มือติดตั้งสำหรับสาขา และเอกสารสรุปเป็นภาษาธุรกิจสำหรับผู้บริหาร", en: "User guides, branch installation manuals and business-language summaries for management." } },
+    { icon: "sparkles", t: { th: "ใช้ AI แบบมีขั้นตอนตรวจ", en: "Use AI with checks in place" },
+      d: { th: "AI ช่วยอ่านเอกสารและสรุปผล แต่การตัดสินใช้กฎที่ตรวจสอบได้ และระบบไม่ปล่อยผ่านเมื่อ AI ใช้งานไม่ได้", en: "AI reads documents and summarises, but decisions come from auditable rules, and nothing passes silently when AI is unavailable." } }
   ],
 
   skills: [

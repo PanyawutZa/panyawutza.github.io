@@ -21,7 +21,7 @@
     cat: 'all',
     q: '',
     sort: 'recent',
-    limit: 24
+    limit: 12
   };
   if (state.lang !== 'en') state.lang = 'th';
 
@@ -30,7 +30,7 @@
     th: {
       skip: 'ข้ามไปเนื้อหา',
       navLabel: 'ส่วนต่าง ๆ ของหน้า',
-      nav: { overview: 'ภาพรวม', featured: 'งานเด่น', apps: 'แอปมือถือ', projects: 'โปรเจกต์อื่น', activity: 'ไทม์ไลน์', modules: 'โมดูลทั้งหมด', skills: 'ทักษะ', contact: 'ติดต่อ' },
+      nav: { overview: 'ภาพรวม', featured: 'งานเด่น', apps: 'แอปมือถือ', projects: 'โปรเจกต์อื่น', approach: 'วิธีทำงาน', skills: 'ทักษะ', activity: 'ไทม์ไลน์', modules: 'โมดูลทั้งหมด', contact: 'ติดต่อ' },
       themeToLight: 'เปลี่ยนเป็นโหมดสว่าง', themeToDark: 'เปลี่ยนเป็นโหมดมืด',
       langLabel: 'เปลี่ยนภาษา',
       heroPill: 'ผลงานพัฒนาระบบ ERP และแอปมือถือ',
@@ -39,7 +39,8 @@
       overview: { eyebrow: 'ภาพรวม', h: 'ระบบที่ดูแลทั้งหมดในภาพเดียว', p: 'Odoo 18 เป็นศูนย์กลาง แอปมือถือและบริการภายนอกเชื่อมเข้ามาผ่าน API ส่วน Odoo 14 ทยอยส่งข้อมูลมาจนถึงวันตัดระบบ' },
       archUsers: 'ผู้ใช้งาน', archServices: 'บริการภายนอก', archCoreSub: 'ระบบหลักที่พัฒนาและดูแล',
       featured: { eyebrow: 'งานเด่น', h: 'โจทย์ → สิ่งที่ทำ → ผลลัพธ์', p: 'ตัวเลขในแต่ละงานนับจากโค้ดและข้อมูลจริง ภาพหน้าจอมาจาก Odoo 18 ระบบจริง (เบลอชื่อคนและชื่อเครื่องแล้ว) กดที่ภาพเพื่อขยาย' },
-      problem: 'โจทย์', solution: 'สิ่งที่ทำ', result: 'ผลลัพธ์', details: 'รายละเอียดทางเทคนิค',
+      problem: 'โจทย์', solution: 'สิ่งที่ทำ', result: 'ผลลัพธ์', details: 'รายละเอียดทางเทคนิค', moreLabel: 'ดูสิ่งที่ทำและรายละเอียด',
+      approach: { eyebrow: 'วิธีทำงาน', h: 'ทำอย่างไรให้ระบบใช้ได้จริง', p: 'หลักที่ใช้กับทุกงานในหน้านี้' },
       apps: { eyebrow: 'แอปมือถือ', h: 'แอปที่ต่อกับ Odoo โดยตรง', p: 'หน้าจอจริงจากมือถือ เลื่อนดูด้านข้าง หรือกดที่ภาพเพื่อขยาย' },
       projects: { eyebrow: 'โปรเจกต์อื่น', h: 'งานนอกเหนือจาก ERP', p: 'เว็บ ผลิตภัณฑ์ และต้นแบบที่พัฒนาควบคู่กัน' },
       screens: 'ภาพหน้าจอ', prev: 'ก่อนหน้า', next: 'ถัดไป', close: 'ปิด', enlarge: 'ขยายภาพ',
@@ -58,7 +59,7 @@
     en: {
       skip: 'Skip to content',
       navLabel: 'Page sections',
-      nav: { overview: 'Overview', featured: 'Highlights', apps: 'Mobile apps', projects: 'Projects', activity: 'Timeline', modules: 'All modules', skills: 'Skills', contact: 'Contact' },
+      nav: { overview: 'Overview', featured: 'Highlights', apps: 'Mobile apps', projects: 'Projects', approach: 'How I work', skills: 'Skills', activity: 'Timeline', modules: 'All modules', contact: 'Contact' },
       themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode',
       langLabel: 'Change language',
       heroPill: 'ERP & mobile development portfolio',
@@ -67,7 +68,8 @@
       overview: { eyebrow: 'Overview', h: 'The whole system at a glance', p: 'Odoo 18 sits at the center, mobile apps and outside services connect through APIs, and Odoo 14 keeps feeding data until cutover.' },
       archUsers: 'Users', archServices: 'Outside services', archCoreSub: 'Core system I build and run',
       featured: { eyebrow: 'Highlights', h: 'Problem → what I built → result', p: 'Numbers come from the code and real data. Screenshots are from the live Odoo 18 system with names of people and PCs blurred. Tap an image to enlarge.' },
-      problem: 'Problem', solution: 'What I built', result: 'Result', details: 'Technical details',
+      problem: 'Problem', solution: 'What I built', result: 'Result', details: 'Technical details', moreLabel: 'What I built & technical details',
+      approach: { eyebrow: 'How I work', h: 'How I make systems people can rely on', p: 'The habits behind every project on this page.' },
       apps: { eyebrow: 'Mobile apps', h: 'Apps that talk to Odoo directly', p: 'Real screens from a phone. Scroll sideways, or tap an image to enlarge.' },
       projects: { eyebrow: 'Other projects', h: 'Beyond the ERP', p: 'Websites, products and prototypes built alongside.' },
       screens: 'screens', prev: 'Previous', next: 'Next', close: 'Close', enlarge: 'Enlarge image',
@@ -179,7 +181,7 @@
     return (a + b).toUpperCase();
   }
 
-  var SECTION_NO = { overview: 1, featured: 2, apps: 3, projects: 4, activity: 5, modules: 6, skills: 7, contact: 8 };
+  var SECTION_NO = { overview: 1, featured: 2, apps: 3, projects: 4, approach: 5, skills: 6, activity: 7, modules: 8, contact: 9 };
 
   function heading(key) {
     var h = u(key);
@@ -199,7 +201,7 @@
   }
 
   /* ---------- top bar ---------- */
-  var SECTIONS = ['overview', 'featured', 'apps', 'projects', 'activity', 'modules', 'skills', 'contact'];
+  var SECTIONS = ['overview', 'featured', 'apps', 'projects', 'approach', 'skills', 'activity', 'modules', 'contact'];
 
   function effectiveTheme() {
     /* ค่าเริ่มต้นของเว็บคือโทนมืด จนกว่าผู้ชมจะกดเปลี่ยนเอง */
@@ -356,9 +358,10 @@
   function renderFeatured() {
     var html = (P.featured || []).map(function (f) {
       var details = list(f.details);
-      var more = details.length
-        ? '<details class="more"><summary>' + icon('chevron', 16) + esc(u('details')) + '</summary><div class="more-body">' + ticks(f.details) + '</div></details>'
-        : '';
+      var more = '<details class="more"><summary>' + icon('chevron', 16) + esc(u('moreLabel')) + '</summary><div class="more-body">' +
+          '<h4 class="more-h">' + esc(u('solution')) + '</h4>' + ticks(f.solution) +
+          (details.length ? '<h4 class="more-h">' + esc(u('details')) + '</h4>' + ticks(f.details) : '') +
+        '</div></details>';
       var tone = 'tone-' + (TONES[f.id] || 'indigo');
       return '<article class="feature card reveal ' + tone + (f.wide ? ' wide' : '') + '" id="f-' + attr(f.id) + '">' +
         '<div class="feature-head">' +
@@ -368,8 +371,7 @@
         '</div>' +
         '<ul class="tags">' + (f.tags || []).map(versionTag).join('') + '</ul>' +
         '<div class="psr">' +
-          '<div><h4>' + esc(u('problem')) + '</h4><p>' + esc(t(f.problem)) + '</p></div>' +
-          '<div><h4>' + esc(u('solution')) + '</h4>' + ticks(f.solution) + '</div>' +
+          '<div class="problem"><h4>' + esc(u('problem')) + '</h4><p>' + esc(t(f.problem)) + '</p></div>' +
           '<div class="result"><h4>' + icon('check', 15) + esc(u('result')) + '</h4>' + ticks(f.result) + '</div>' +
         '</div>' +
         (f.shots && f.shots.length ? '<div class="feature-shots">' + gallery('f-' + f.id, f.shots, 'browser') + '</div>' : '') +
@@ -616,6 +618,16 @@
       : '';
   }
 
+  /* ---------- how I work ---------- */
+  function renderApproach() {
+    var tones = ['indigo', 'cyan', 'emerald', 'amber', 'purple'];
+    $('approachInner').innerHTML = heading('approach') + '<ol class="approach-grid">' + (P.approach || []).map(function (a, i) {
+      return '<li class="approach card reveal tone-' + tones[i % tones.length] + '">' +
+        '<div class="approach-top"><span class="approach-icon">' + icon(a.icon, 20) + '</span><span class="approach-no">' + pad2(i + 1) + '</span></div>' +
+        '<h3>' + esc(t(a.t)) + '</h3><p>' + esc(t(a.d)) + '</p></li>';
+    }).join('') + '</ol>';
+  }
+
   /* ---------- skills / contact / footer ---------- */
   function renderSkills() {
     $('skillsInner').innerHTML = heading('skills') + '<div class="skill-grid">' + (P.skills || []).map(function (g, i) {
@@ -719,6 +731,7 @@
     renderFeatured();
     renderApps();
     renderProjects();
+    renderApproach();
     renderActivity();
     renderModules();
     renderSkills();
@@ -769,13 +782,13 @@
       return;
     }
     if (el.hasAttribute('data-ver')) {
-      state.ver = el.getAttribute('data-ver'); state.cat = 'all'; state.limit = 24;
+      state.ver = el.getAttribute('data-ver'); state.cat = 'all'; state.limit = 12;
       Array.prototype.forEach.call(document.querySelectorAll('[data-ver]'), function (b) { b.setAttribute('aria-pressed', String(b === el)); });
       renderCatChips(); renderModList();
       return;
     }
     if (el.hasAttribute('data-cat')) {
-      state.cat = el.getAttribute('data-cat'); state.limit = 24;
+      state.cat = el.getAttribute('data-cat'); state.limit = 12;
       renderCatChips(); renderModList();
       return;
     }
@@ -785,7 +798,7 @@
   });
 
   document.addEventListener('input', function (e) {
-    if (e.target && e.target.id === 'catQ') { state.q = e.target.value; state.limit = 24; renderModList(); }
+    if (e.target && e.target.id === 'catQ') { state.q = e.target.value; state.limit = 12; renderModList(); }
   });
   document.addEventListener('change', function (e) {
     if (e.target && e.target.id === 'catSort') { state.sort = e.target.value; renderModList(); }
