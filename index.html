@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio · Odoo Developer</title>
   <meta name="description" content="ผลงานพัฒนา Odoo 14 / Odoo 18 และแอปมือถือ Flutter">
+  <link rel="icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Prompt:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
   <script>
     /* ตั้งธีมและภาษาก่อนวาดหน้า กันจอกะพริบ */
@@ -43,7 +44,9 @@
   </header>
 
   <main id="main">
-    <section id="top" class="hero wrap"></section>
+    <section id="top" class="hero">
+      <div class="wrap" id="heroInner"></div>
+    </section>
     <section class="wrap stats" id="stats" aria-label="Key numbers"></section>
 
     <section id="overview" class="section">
@@ -74,7 +77,7 @@
       <div class="wrap" id="skillsInner"></div>
     </section>
 
-    <section id="contact" class="section section-alt">
+    <section id="contact" class="section">
       <div class="wrap" id="contactInner"></div>
     </section>
   </main>

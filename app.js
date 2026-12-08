@@ -8,19 +8,19 @@
 
   /* ---------- storage (ใช้ไม่ได้ก็ไม่เป็นไร) ---------- */
   var store = {
-    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (err) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (err) { /* ignore */ } }
   };
 
   var urlLang = null;
-  try { urlLang = new URLSearchParams(window.location.search).get('lang'); } catch (e) { urlLang = null; }
+  try { urlLang = new URLSearchParams(window.location.search).get('lang'); } catch (err) { urlLang = null; }
 
   var state = {
     lang: urlLang || store.get('pf-lang') || 'th',
     ver: 'all',
     cat: 'all',
     q: '',
-    sort: 'size',
+    sort: 'recent',
     limit: 24
   };
   if (state.lang !== 'en') state.lang = 'th';
@@ -33,27 +33,25 @@
       nav: { overview: 'ภาพรวม', featured: 'งานเด่น', apps: 'แอปมือถือ', projects: 'โปรเจกต์อื่น', activity: 'ไทม์ไลน์', modules: 'โมดูลทั้งหมด', skills: 'ทักษะ', contact: 'ติดต่อ' },
       themeToLight: 'เปลี่ยนเป็นโหมดสว่าง', themeToDark: 'เปลี่ยนเป็นโหมดมืด',
       langLabel: 'เปลี่ยนภาษา',
-      heroEyebrow: 'ผลงาน',
+      heroPill: 'ผลงานพัฒนาระบบ ERP และแอปมือถือ',
       ctaFeatured: 'ดูงานเด่น', ctaApps: 'ดูแอปมือถือ', ctaPdf: 'บันทึกเป็น PDF',
       workplace: 'ที่ทำงาน', period: 'ช่วงเวลา', location: 'พื้นที่',
       overview: { eyebrow: 'ภาพรวม', h: 'ระบบที่ดูแลทั้งหมดในภาพเดียว', p: 'Odoo 18 เป็นศูนย์กลาง แอปมือถือและบริการภายนอกเชื่อมเข้ามาผ่าน API ส่วน Odoo 14 ทยอยส่งข้อมูลมาจนถึงวันตัดระบบ' },
       archUsers: 'ผู้ใช้งาน', archServices: 'บริการภายนอก', archCoreSub: 'ระบบหลักที่พัฒนาและดูแล',
-      featured: { eyebrow: 'งานเด่น', h: 'งานเด่น: โจทย์ → สิ่งที่ทำ → ผลลัพธ์', p: 'ตัวเลขในแต่ละงานนับจากโค้ดและข้อมูลจริง ภาพหน้าจอมาจาก Odoo 18 ระบบจริง (เบลอชื่อคนและชื่อเครื่องแล้ว) กดที่ภาพเพื่อขยาย หรือกด "รายละเอียดทางเทคนิค" เพื่อดูวิธีทำและโมดูลที่เกี่ยวข้อง' },
-      problem: 'โจทย์', solution: 'สิ่งที่ทำ', result: 'ผลลัพธ์', details: 'รายละเอียดทางเทคนิค', relMods: 'โมดูลที่เกี่ยวข้อง',
+      featured: { eyebrow: 'งานเด่น', h: 'โจทย์ → สิ่งที่ทำ → ผลลัพธ์', p: 'ตัวเลขในแต่ละงานนับจากโค้ดและข้อมูลจริง ภาพหน้าจอมาจาก Odoo 18 ระบบจริง (เบลอชื่อคนและชื่อเครื่องแล้ว) กดที่ภาพเพื่อขยาย' },
+      problem: 'โจทย์', solution: 'สิ่งที่ทำ', result: 'ผลลัพธ์', details: 'รายละเอียดทางเทคนิค',
       apps: { eyebrow: 'แอปมือถือ', h: 'แอปที่ต่อกับ Odoo โดยตรง', p: 'หน้าจอจริงจากมือถือ เลื่อนดูด้านข้าง หรือกดที่ภาพเพื่อขยาย' },
       projects: { eyebrow: 'โปรเจกต์อื่น', h: 'งานนอกเหนือจาก ERP', p: 'เว็บ ผลิตภัณฑ์ และต้นแบบที่พัฒนาควบคู่กัน' },
       screens: 'ภาพหน้าจอ', prev: 'ก่อนหน้า', next: 'ถัดไป', close: 'ปิด', enlarge: 'ขยายภาพ',
       activity: { eyebrow: 'ไทม์ไลน์', h: 'จังหวะการทำงานตลอดปี 2569', p: 'จำนวน commit รายเดือนในสอง repo หลัก และเหตุการณ์สำคัญของแต่ละช่วง' },
       chartTitle: 'commit รายเดือน (2569)', month: 'เดือน', total: 'รวม', showTable: 'ดูเป็นตาราง', milestones: 'เหตุการณ์สำคัญ',
       modules: { eyebrow: 'โมดูลทั้งหมด', h: 'โมดูลที่พัฒนาและพอร์ต', p: 'Odoo 18 ทุกโมดูลที่เขียนหรือพอร์ตเอง และ Odoo 14 เฉพาะโมดูลที่สร้างเองตั้งแต่ พ.ค. 2569 · คำอธิบายดึงจากไฟล์ manifest ของแต่ละโมดูล' },
-      search: 'ค้นหาชื่อโมดูลหรือคำอธิบาย…', all: 'ทั้งหมด', allCats: 'ทุกหมวด',
-      sortBy: 'เรียงตาม', sortSize: 'ขนาดโค้ด', sortName: 'ชื่อโมดูล', sortRecent: 'แก้ล่าสุด',
+      search: 'ค้นหาจากชื่อหรือคำอธิบาย…', all: 'ทั้งหมด', allCats: 'ทุกหมวด',
+      sortBy: 'เรียงตาม', sortName: 'ชื่อ ก-ฮ', sortRecent: 'แก้ล่าสุด',
       showing: 'แสดง {n} จาก {t} โมดูล', more: 'แสดงเพิ่ม', none: 'ไม่พบโมดูลที่ตรงกับคำค้น',
-      ported: 'พอร์ตจาก 14', lines: 'บรรทัด', updated: 'แก้ล่าสุด',
+      ported: 'พอร์ตจาก 14', lines: 'บรรทัด',
       skills: { eyebrow: 'ทักษะ', h: 'เครื่องมือที่ใช้งานจริง', p: 'ทุกอย่างในหน้านี้ใช้ในงานที่ขึ้นระบบจริงแล้ว' },
-      contact: { eyebrow: 'ติดต่อ', h: 'ติดต่อ', p: 'ยินดีพูดคุยเรื่องงาน Odoo ระบบ ERP และแอปมือถือ' },
-      contactHint: 'ยังไม่ได้ใส่ช่องทางติดต่อ — เพิ่มได้ที่ไฟล์ data/content.js (email, phone, line, github, linkedin)',
-      email: 'อีเมล', phone: 'โทร', line: 'LINE', github: 'GitHub', linkedin: 'LinkedIn',
+      contact: { eyebrow: 'ติดต่อ', h: 'มาคุยกันได้', p: 'ยินดีพูดคุยเรื่องงาน Odoo ระบบ ERP และแอปมือถือ' },
       footer: 'สรุปจากประวัติ Git และระบบจริง ณ 8 ธ.ค. 2569 · ภาพหน้าจอแอปใช้บัญชีสาธิต และเบลอข้อมูลลูกค้า',
       titleSuffix: 'ผลงาน'
     },
@@ -63,27 +61,25 @@
       nav: { overview: 'Overview', featured: 'Highlights', apps: 'Mobile apps', projects: 'Projects', activity: 'Timeline', modules: 'All modules', skills: 'Skills', contact: 'Contact' },
       themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode',
       langLabel: 'Change language',
-      heroEyebrow: 'Portfolio',
+      heroPill: 'ERP & mobile development portfolio',
       ctaFeatured: 'See highlights', ctaApps: 'See the apps', ctaPdf: 'Save as PDF',
       workplace: 'Workplace', period: 'Period', location: 'Location',
       overview: { eyebrow: 'Overview', h: 'The whole system at a glance', p: 'Odoo 18 sits at the center, mobile apps and outside services connect through APIs, and Odoo 14 keeps feeding data until cutover.' },
       archUsers: 'Users', archServices: 'Outside services', archCoreSub: 'Core system I build and run',
-      featured: { eyebrow: 'Highlights', h: 'Selected work: problem → what I built → result', p: 'Numbers come from the code and real data. Screenshots are from the live Odoo 18 system with names of people and PCs blurred. Tap an image to enlarge, or open "Technical details" for how it was done and the related modules.' },
-      problem: 'Problem', solution: 'What I built', result: 'Result', details: 'Technical details', relMods: 'Related modules',
+      featured: { eyebrow: 'Highlights', h: 'Problem → what I built → result', p: 'Numbers come from the code and real data. Screenshots are from the live Odoo 18 system with names of people and PCs blurred. Tap an image to enlarge.' },
+      problem: 'Problem', solution: 'What I built', result: 'Result', details: 'Technical details',
       apps: { eyebrow: 'Mobile apps', h: 'Apps that talk to Odoo directly', p: 'Real screens from a phone. Scroll sideways, or tap an image to enlarge.' },
       projects: { eyebrow: 'Other projects', h: 'Beyond the ERP', p: 'Websites, products and prototypes built alongside.' },
       screens: 'screens', prev: 'Previous', next: 'Next', close: 'Close', enlarge: 'Enlarge image',
       activity: { eyebrow: 'Timeline', h: 'Activity through 2026', p: 'Monthly commits across the two main repositories, and the milestones of each period.' },
       chartTitle: 'Commits per month (2026)', month: 'Month', total: 'Total', showTable: 'Show as table', milestones: 'Milestones',
       modules: { eyebrow: 'All modules', h: 'Modules built and ported', p: 'Every Odoo 18 module I wrote or ported, plus the Odoo 14 modules I created since May 2026. Descriptions come straight from each module manifest, so many are in Thai.' },
-      search: 'Search module name or description…', all: 'All', allCats: 'All areas',
-      sortBy: 'Sort by', sortSize: 'Code size', sortName: 'Module name', sortRecent: 'Recently updated',
+      search: 'Search by name or description…', all: 'All', allCats: 'All areas',
+      sortBy: 'Sort by', sortName: 'Name', sortRecent: 'Recently updated',
       showing: 'Showing {n} of {t} modules', more: 'Show more', none: 'No modules match your search',
-      ported: 'Ported from 14', lines: 'lines', updated: 'Updated',
+      ported: 'Ported from 14', lines: 'lines',
       skills: { eyebrow: 'Skills', h: 'Tools used in production', p: 'Everything listed here is used in work that is live.' },
-      contact: { eyebrow: 'Contact', h: 'Get in touch', p: 'Happy to talk about Odoo, ERP systems and mobile apps.' },
-      contactHint: 'No contact details yet — add them in data/content.js (email, phone, line, github, linkedin)',
-      email: 'Email', phone: 'Phone', line: 'LINE', github: 'GitHub', linkedin: 'LinkedIn',
+      contact: { eyebrow: 'Contact', h: "Let's talk", p: 'Happy to talk about Odoo, ERP systems and mobile apps.' },
       footer: 'Compiled from Git history and live systems as of 8 Dec 2026 · app screenshots use a demo account with customer data blurred',
       titleSuffix: 'Portfolio'
     }
@@ -116,6 +112,7 @@
   function fmt(n) { return Number(n).toLocaleString(state.lang === 'th' ? 'th-TH' : 'en-US'); }
   function $(id) { return document.getElementById(id); }
   function attr(s) { return esc(s); }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
   var ICONS = {
     refresh: '<path d="M21 4v6h-6"/><path d="M3 20v-6h6"/><path d="M5.6 9a7.5 7.5 0 0 1 12.4-2.8L21 10M3 14l3 3.8A7.5 7.5 0 0 0 18.4 15"/>',
@@ -127,7 +124,17 @@
     package: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/>',
     link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     server: '<rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/>',
+    truck: '<path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
     printer: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    git: '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/>',
+    phone_app: '<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    layers: '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',
+    code: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+    database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
     sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M1.5 12h2M20.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
     moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
     chevron: '<path d="M9 6l6 6-6 6"/>',
@@ -146,12 +153,23 @@
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
     external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14L21 3"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
-    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>'
   };
   function icon(name, size) {
     var s = size || 18;
     return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
   }
+
+  /* สีประจำการ์ด */
+  var TONES = {
+    migration: 'indigo', hr: 'violet', print: 'cyan', transport: 'sky', reports: 'emerald',
+    'ai-docs': 'pink', 'ai-it': 'purple', fraud: 'orange', tax: 'amber', rental: 'rose',
+    integration: 'teal', devops: 'slate'
+  };
+  var SKILL_TONES = ['indigo', 'sky', 'violet', 'cyan', 'pink', 'slate', 'emerald'];
+  var SKILL_ICONS = ['layers', 'database', 'phone_app', 'globe', 'sparkles', 'server', 'briefcase'];
+  var STAT_ICONS = ['git', 'layers', 'plus', 'phone_app', 'file'];
 
   function initials(name) {
     var words = String(name || '').trim().split(/\s+/).filter(Boolean);
@@ -161,10 +179,12 @@
     return (a + b).toUpperCase();
   }
 
+  var SECTION_NO = { overview: 1, featured: 2, apps: 3, projects: 4, activity: 5, modules: 6, skills: 7, contact: 8 };
+
   function heading(key) {
     var h = u(key);
-    return '<header class="section-head">' +
-      '<p class="eyebrow">' + esc(h.eyebrow) + '</p>' +
+    return '<header class="section-head reveal">' +
+      '<p class="eyebrow"><span class="num">' + pad2(SECTION_NO[key] || 0) + '</span>' + esc(h.eyebrow) + '</p>' +
       '<h2>' + esc(h.h) + '</h2>' +
       (h.p ? '<p>' + esc(h.p) + '</p>' : '') +
       '</header>';
@@ -187,10 +207,18 @@
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
+  function smallPhoto(pf) { return pf.photoSquare || pf.photo || ''; }
+
   function renderTopbar() {
     var pf = P.profile || {};
     var name = t(pf.name);
-    $('brandMark').textContent = initials(t(pf.name && pf.name.en) || name);
+    var mark = $('brandMark');
+    if (smallPhoto(pf)) {
+      mark.innerHTML = '<img src="' + attr(smallPhoto(pf)) + '" alt="">';
+      mark.classList.add('has-photo');
+    } else {
+      mark.textContent = initials(t(pf.name && pf.name.en) || name);
+    }
     $('brandName').textContent = name;
     var nav = $('nav');
     nav.setAttribute('aria-label', u('navLabel'));
@@ -226,44 +254,69 @@
     return items;
   }
   function chipLink(c, cls) {
-    var inner = icon(c.icon, 15) + '<span>' + esc(c.label) + '</span>';
+    var inner = icon(c.icon, 16) + '<span>' + esc(c.label) + '</span>';
     if (!c.href) return '<span class="' + cls + '">' + inner + '</span>';
     return '<a class="' + cls + '" href="' + attr(c.href) + '"' + (c.ext ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
+  }
+
+  function nameHtml(name) {
+    var parts = String(name).trim().split(/\s+/);
+    if (parts.length < 2) return '<span class="grad">' + esc(name) + '</span>';
+    return '<span class="grad">' + esc(parts[0]) + '</span> ' + esc(parts.slice(1).join(' '));
   }
 
   function renderHero() {
     var pf = P.profile || {};
     var name = t(pf.name);
-    var avatar = pf.photo
-      ? '<img src="' + attr(pf.photo) + '" alt="' + attr(name) + '">'
-      : esc(initials(t(pf.name && pf.name.en) || name));
+    var stats = P.stats || [];
+    var portrait = pf.photo
+      ? '<img src="' + attr(pf.photo) + '" alt="' + attr(name) + '" width="720" height="960">'
+      : '<span class="mono">' + esc(initials(t(pf.name && pf.name.en) || name)) + '</span>';
+
+    function badge(i, cls) {
+      var s = stats[i];
+      if (!s) return '';
+      return '<div class="float-badge ' + cls + '"><span class="ic">' + icon(STAT_ICONS[i] || 'layers', 18) + '</span>' +
+        '<span><b>' + esc(s.value) + '</b><small>' + esc(t(s.label)) + '</small></span></div>';
+    }
+
     var rows = '';
     if (t(pf.workplace)) rows += '<div title="' + attr(u('workplace')) + '">' + icon('building', 16) + '<span>' + esc(t(pf.workplace)) + '</span></div>';
     if (t(pf.period)) rows += '<div title="' + attr(u('period')) + '">' + icon('calendar', 16) + '<span>' + esc(t(pf.period)) + '</span></div>';
     if (t(pf.location)) rows += '<div title="' + attr(u('location')) + '">' + icon('pin', 16) + '<span>' + esc(t(pf.location)) + '</span></div>';
     var contacts = contactItems(pf).map(function (c) { return chipLink(c, 'chip-link'); }).join('');
+    var techs = (pf.techs || []).map(function (x) { return '<li>' + esc(t(x)) + '</li>'; }).join('');
 
-    $('top').innerHTML =
-      '<div class="hero-text">' +
-        '<p class="eyebrow">' + esc(u('heroEyebrow')) + ' · ' + esc(t(pf.role)) + '</p>' +
-        '<h1>' + esc(name) + '</h1>' +
-        '<p class="lead">' + esc(t(pf.summary)) + '</p>' +
-        '<div class="hero-cta">' +
-          '<a class="btn primary" href="#featured">' + esc(u('ctaFeatured')) + icon('arrow', 16) + '</a>' +
-          '<a class="btn" href="#apps">' + esc(u('ctaApps')) + '</a>' +
-          '<button type="button" class="btn ghost" data-action="print">' + icon('download', 16) + esc(u('ctaPdf')) + '</button>' +
+    $('heroInner').innerHTML =
+      '<div class="hero-inner">' +
+        '<div class="hero-text reveal">' +
+          '<p class="pill"><span class="live"></span>' + esc(u('heroPill')) + '</p>' +
+          '<h1 class="hero-name">' + nameHtml(name) + '</h1>' +
+          '<p class="role-line">' + esc(t(pf.role)) + '</p>' +
+          '<p class="lead">' + esc(t(pf.summary)) + '</p>' +
+          (techs ? '<ul class="tech-row">' + techs + '</ul>' : '') +
+          '<div class="hero-cta">' +
+            '<a class="btn primary" href="#featured">' + esc(u('ctaFeatured')) + icon('arrow', 16) + '</a>' +
+            '<a class="btn" href="#apps">' + icon('phone_app', 16) + esc(u('ctaApps')) + '</a>' +
+            '<button type="button" class="btn ghost" data-action="print">' + icon('download', 16) + esc(u('ctaPdf')) + '</button>' +
+          '</div>' +
         '</div>' +
-      '</div>' +
-      '<aside class="profile-card">' +
-        '<div class="avatar">' + avatar + '</div>' +
-        '<h2>' + esc(name) + '</h2>' +
-        '<p class="sub">' + esc(t(pf.role)) + '</p>' +
-        '<div class="profile-rows">' + rows + '</div>' +
-        (contacts ? '<div class="contact-mini">' + contacts + '</div>' : '') +
-      '</aside>';
+        '<div class="hero-visual reveal">' +
+          '<div class="portrait">' +
+            '<div class="portrait-glow"></div>' +
+            '<div class="portrait-frame">' + portrait + '</div>' +
+            badge(0, 'fb1') + badge(1, 'fb2') + badge(3, 'fb3') +
+          '</div>' +
+          '<div class="portrait-meta">' +
+            '<div class="profile-rows">' + rows + '</div>' +
+            (contacts ? '<div class="contact-mini">' + contacts + '</div>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>';
 
-    $('stats').innerHTML = (P.stats || []).map(function (s) {
-      return '<div class="stat"><b>' + esc(s.value) + '</b><span class="label">' + esc(t(s.label)) + '</span><span class="note">' + esc(t(s.note)) + '</span></div>';
+    $('stats').innerHTML = stats.map(function (s, i) {
+      return '<div class="stat reveal"><span class="ic">' + icon(STAT_ICONS[i] || 'layers', 18) + '</span>' +
+        '<b>' + esc(s.value) + '</b><span class="label">' + esc(t(s.label)) + '</span><span class="note">' + esc(t(s.note)) + '</span></div>';
     }).join('');
   }
 
@@ -280,7 +333,7 @@
     }
     var core = A.core || {};
     $('overviewInner').innerHTML = heading('overview') +
-      '<div class="arch">' +
+      '<div class="arch reveal">' +
         '<div class="arch-col"><p class="arch-label">' + esc(u('archUsers')) + '</p>' + nodes(A.users) + '</div>' +
         links(A.linksIn) +
         '<div class="arch-core"><h3>' + esc(t(core.title)) + '</h3><p class="core-sub">' + esc(u('archCoreSub')) + '</p>' +
@@ -289,7 +342,7 @@
         links(A.linksOut) +
         '<div class="arch-col"><p class="arch-label">' + esc(u('archServices')) + '</p>' + nodes(A.services) + '</div>' +
       '</div>' +
-      '<div class="arch-legacy">' +
+      '<div class="arch-legacy reveal">' +
         '<span class="legacy-box"><i class="dot o14"></i>' + esc(t(A.legacy)) + '</span>' +
         '<span class="legacy-flow">' + icon('arrow', 16) + esc(t(A.legacyFlow)) + icon('arrow', 16) + '</span>' +
         '<span class="legacy-box"><i class="dot o18"></i>Odoo 18</span>' +
@@ -304,17 +357,13 @@
   function renderFeatured() {
     var html = (P.featured || []).map(function (f) {
       var details = list(f.details);
-      var mods = f.modules || [];
-      var more = '';
-      if (details.length || mods.length) {
-        more = '<details class="more"><summary>' + icon('chevron', 16) + esc(u('details')) + '</summary><div class="more-body">' +
-          (details.length ? ticks(f.details) : '') +
-          (mods.length ? '<div class="mods"><span class="mods-label">' + esc(u('relMods')) + '</span>' + mods.map(function (m) { return '<code>' + esc(m) + '</code>'; }).join('') + '</div>' : '') +
-          '</div></details>';
-      }
-      return '<article class="feature card' + (f.wide ? ' wide' : '') + '" id="f-' + attr(f.id) + '">' +
+      var more = details.length
+        ? '<details class="more"><summary>' + icon('chevron', 16) + esc(u('details')) + '</summary><div class="more-body">' + ticks(f.details) + '</div></details>'
+        : '';
+      var tone = 'tone-' + (TONES[f.id] || 'indigo');
+      return '<article class="feature card reveal ' + tone + (f.wide ? ' wide' : '') + '" id="f-' + attr(f.id) + '">' +
         '<div class="feature-head">' +
-          '<span class="feature-icon">' + icon(f.icon, 22) + '</span>' +
+          '<span class="feature-icon">' + icon(f.icon, 24) + '</span>' +
           '<div><p class="kicker">' + esc(t(f.kicker)) + '</p><h3>' + esc(t(f.title)) + '</h3></div>' +
           (f.metric ? '<div class="feature-metric"><b>' + esc(f.metric.value) + '</b><span>' + esc(t(f.metric.label)) + '</span></div>' : '') +
         '</div>' +
@@ -322,7 +371,7 @@
         '<div class="psr">' +
           '<div><h4>' + esc(u('problem')) + '</h4><p>' + esc(t(f.problem)) + '</p></div>' +
           '<div><h4>' + esc(u('solution')) + '</h4>' + ticks(f.solution) + '</div>' +
-          '<div class="result"><h4>' + esc(u('result')) + '</h4>' + ticks(f.result) + '</div>' +
+          '<div class="result"><h4>' + icon('check', 15) + esc(u('result')) + '</h4>' + ticks(f.result) + '</div>' +
         '</div>' +
         (f.shots && f.shots.length ? '<div class="feature-shots">' + gallery('f-' + f.id, f.shots, 'browser') + '</div>' : '') +
         more +
@@ -335,15 +384,16 @@
   var GALLERIES = {};
 
   function gallery(id, shots, kind) {
-    GALLERIES[id] = (shots || []).map(function (s) { return { src: s.src, cap: t(s.cap) }; });
+    GALLERIES[id] = (shots || []).map(function (s) { return { src: t(s.src), cap: t(s.cap) }; });
     var isPhone = kind !== 'browser';
     var items = (shots || []).map(function (s, i) {
       var cap = t(s.cap);
+      var src = t(s.src);
       var ar = Number(s.ar) || 1.6;
       var frame = isPhone
-        ? '<div class="frame"><img src="' + attr(s.src) + '" alt="' + attr(cap) + '" loading="lazy" width="720" height="1605"></div>'
+        ? '<div class="frame"><img src="' + attr(src) + '" alt="' + attr(cap) + '" loading="lazy" width="720" height="1605"></div>'
         : '<div class="frame"><div class="bar"><i></i><i></i><i></i>' + (s.title ? '<span>' + esc(s.title) + '</span>' : '') + '</div>' +
-          '<img src="' + attr(s.src) + '" alt="' + attr(cap) + '" loading="lazy" width="' + Math.round(900 * ar) + '" height="900"></div>';
+          '<img src="' + attr(src) + '" alt="' + attr(cap) + '" loading="lazy" width="' + Math.round(900 * ar) + '" height="900"></div>';
       return '<figure class="shot ' + (isPhone ? 'phone' : 'browser') + '"' + (isPhone ? '' : ' style="--ar:' + ar + '"') + '>' +
         '<button type="button" class="shot-btn" data-lb="' + attr(id) + '" data-i="' + i + '" aria-label="' + attr(u('enlarge') + ': ' + cap) + '">' + frame + '</button>' +
         '<figcaption>' + esc(cap) + '</figcaption></figure>';
@@ -366,13 +416,13 @@
     var note = t(x.note) ? '<p class="note">' + icon('info', 15) + '<span>' + esc(t(x.note)) + '</span></p>' : '';
     return '<div class="block-info">' +
       '<div><h3>' + esc(t(x.name)) + '</h3><ul class="meta-list">' + meta + '</ul><p class="desc">' + esc(t(x.desc)) + '</p>' + link + note + '</div>' +
-      (feats.length ? '<div>' + ticks(x.features) + '</div>' : '<div></div>') +
+      (feats.length ? '<div class="feat-box">' + ticks(x.features) + '</div>' : '<div></div>') +
       '</div>';
   }
 
   function renderApps() {
     var html = (P.apps || []).map(function (a) {
-      return '<div class="block" id="app-' + attr(a.id) + '">' + infoBlock(a) + gallery(a.id, a.shots, 'phone') + '</div>';
+      return '<div class="block reveal" id="app-' + attr(a.id) + '">' + infoBlock(a) + gallery(a.id, a.shots, 'phone') + '</div>';
     }).join('');
     $('appsInner').innerHTML = heading('apps') + html;
   }
@@ -381,11 +431,13 @@
     var withShots = (P.projects || []).filter(function (p) { return p.shots && p.shots.length; });
     var without = (P.projects || []).filter(function (p) { return !(p.shots && p.shots.length); });
     var big = withShots.map(function (p) {
-      return '<div class="block" id="proj-' + attr(p.id) + '">' + infoBlock(p) + gallery(p.id, p.shots, p.frame || 'browser') + '</div>';
+      return '<div class="block reveal" id="proj-' + attr(p.id) + '">' + infoBlock(p) + gallery(p.id, p.shots, p.frame || 'browser') + '</div>';
     }).join('');
-    var small = without.length ? '<div class="mini-grid">' + without.map(function (p) {
+    var small = without.length ? '<div class="mini-grid">' + without.map(function (p, i) {
       var meta = (p.meta || []).map(function (m) { return '<li>' + esc(t(m)) + '</li>'; }).join('');
-      return '<article class="mini card" id="proj-' + attr(p.id) + '"><h3>' + esc(t(p.name)) + '</h3><ul class="meta-list">' + meta + '</ul><p>' + esc(t(p.desc)) + '</p></article>';
+      var tone = 'tone-' + ['emerald', 'amber', 'pink', 'sky'][i % 4];
+      return '<article class="mini card reveal ' + tone + '" id="proj-' + attr(p.id) + '"><span class="mini-icon">' + icon(['database', 'cpu', 'code', 'globe'][i % 4], 20) + '</span>' +
+        '<h3>' + esc(t(p.name)) + '</h3><ul class="meta-list">' + meta + '</ul><p>' + esc(t(p.desc)) + '</p></article>';
     }).join('') + '</div>' : '';
     $('projectsInner').innerHTML = heading('projects') + big + small;
   }
@@ -453,7 +505,7 @@
 
     $('activityInner').innerHTML = heading('activity') +
       '<div class="activity-grid">' +
-        '<div class="chart-card card">' +
+        '<div class="chart-card card reveal">' +
           '<div class="chart-top"><h3>' + esc(u('chartTitle')) + '</h3>' +
             '<div class="legend"><span><i style="background:var(--o14)"></i>Odoo 14</span><span><i style="background:var(--o18)"></i>Odoo 18</span></div>' +
           '</div>' +
@@ -461,7 +513,7 @@
           '<p class="chart-note">' + esc(t(A.note)) + '</p>' +
           table +
         '</div>' +
-        '<div><h3 class="sr-title" style="font-size:1.05rem;margin-bottom:16px">' + esc(u('milestones')) + '</h3>' + timeline + '</div>' +
+        '<div class="timeline-card card reveal"><h3>' + esc(u('milestones')) + '</h3>' + timeline + '</div>' +
       '</div>';
   }
 
@@ -494,13 +546,12 @@
     var rows = MODS.filter(function (r) {
       if (state.ver !== 'all' && r.v !== state.ver) return false;
       if (state.cat !== 'all' && r.c !== state.cat) return false;
-      if (q && (r.n + ' ' + r.t + ' ' + r.s + ' ' + catLabel(r.c)).toLowerCase().indexOf(q) < 0) return false;
+      if (q && (r.t + ' ' + r.s + ' ' + catLabel(r.c)).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
     rows.sort(function (a, b) {
-      if (state.sort === 'name') return a.n < b.n ? -1 : a.n > b.n ? 1 : 0;
-      if (state.sort === 'recent') return (b.d || '').localeCompare(a.d || '') || b.l - a.l;
-      return b.l - a.l;
+      if (state.sort === 'name') return a.t.localeCompare(b.t, 'th');
+      return (b.d || '').localeCompare(a.d || '') || a.t.localeCompare(b.t, 'th');
     });
     return rows;
   }
@@ -513,13 +564,12 @@
       var dot = v[0] === '18' ? '<i class="dot o18"></i>' : v[0] === '14' ? '<i class="dot o14"></i>' : '';
       return '<button type="button" data-ver="' + v[0] + '" aria-pressed="' + (state.ver === v[0]) + '">' + dot + esc(v[1]) + ' <span style="opacity:.7">' + fmt(counts[v[0]] || 0) + '</span></button>';
     }).join('') + '</div>';
-    var sort = '<label class="sr-only" for="catSort" style="position:absolute;left:-999px">' + esc(u('sortBy')) + '</label>' +
-      '<select class="select" id="catSort" aria-label="' + attr(u('sortBy')) + '">' +
-        [['size', u('sortSize')], ['name', u('sortName')], ['recent', u('sortRecent')]].map(function (o) {
+    var sort = '<select class="select" id="catSort" aria-label="' + attr(u('sortBy')) + '">' +
+        [['recent', u('sortRecent')], ['name', u('sortName')]].map(function (o) {
           return '<option value="' + o[0] + '"' + (state.sort === o[0] ? ' selected' : '') + '>' + esc(u('sortBy') + ': ' + o[1]) + '</option>';
         }).join('') + '</select>';
     $('modulesInner').innerHTML = heading('modules') +
-      '<div class="catalog-controls">' +
+      '<div class="catalog-controls reveal">' +
         '<div class="ctrl-row">' +
           '<label class="search">' + icon('search', 17) + '<input id="catQ" type="search" autocomplete="off" placeholder="' + attr(u('search')) + '" value="' + attr(state.q) + '"></label>' +
           seg + sort +
@@ -527,7 +577,7 @@
         '<div class="cat-chips" id="catChips"></div>' +
         '<p class="result-count" id="catCount" aria-live="polite"></p>' +
       '</div>' +
-      '<ul class="mod-list" id="modList"></ul>' +
+      '<ul class="mod-list reveal" id="modList"></ul>' +
       '<div class="more-wrap" id="catMoreWrap"></div>';
     renderCatChips();
     renderModList();
@@ -556,10 +606,9 @@
         var ver = '<span class="ver"><i class="dot o' + r.v + '"></i>Odoo ' + r.v + '</span>';
         var ported = r.p ? '<span class="soft">' + esc(u('ported')) + '</span>' : '';
         return '<li class="mod">' +
-          '<div><p class="mod-title">' + esc(r.t) + '</p><p class="mod-name">' + esc(r.n) + '</p>' +
+          '<div><p class="mod-title">' + esc(r.t) + '</p>' +
             (r.s ? '<p class="mod-desc">' + esc(r.s) + '</p>' : '') + '</div>' +
-          '<div class="mod-meta">' + ver + ported + '<span class="soft">' + esc(catLabel(r.c)) + '</span>' +
-            '<span class="loc">' + fmt(r.l) + ' ' + esc(u('lines')) + '</span></div>' +
+          '<div class="mod-meta">' + ver + ported + '<span class="soft">' + esc(catLabel(r.c)) + '</span></div>' +
         '</li>';
       }).join('');
     }
@@ -570,21 +619,31 @@
 
   /* ---------- skills / contact / footer ---------- */
   function renderSkills() {
-    $('skillsInner').innerHTML = heading('skills') + '<div class="skill-grid">' + (P.skills || []).map(function (g) {
-      return '<div class="skill card"><h3>' + esc(t(g.group)) + '</h3><ul class="pills">' +
-        (g.items || []).map(function (i) { return '<li>' + esc(t(i)) + '</li>'; }).join('') + '</ul></div>';
+    $('skillsInner').innerHTML = heading('skills') + '<div class="skill-grid">' + (P.skills || []).map(function (g, i) {
+      var tone = 'tone-' + SKILL_TONES[i % SKILL_TONES.length];
+      return '<div class="skill card reveal ' + tone + '"><div class="skill-head"><span class="skill-icon">' + icon(SKILL_ICONS[i % SKILL_ICONS.length], 20) + '</span>' +
+        '<h3>' + esc(t(g.group)) + '</h3></div><ul class="pills">' +
+        (g.items || []).map(function (it) { return '<li>' + esc(t(it)) + '</li>'; }).join('') + '</ul></div>';
     }).join('') + '</div>';
   }
 
   function renderContact() {
     var pf = P.profile || {};
     var items = contactItems(pf);
-    /* ไม่มีช่องทางติดต่อ = ไม่แสดงอะไร (ไม่ให้ข้อความสำหรับคนแก้ไฟล์หลุดขึ้นเว็บจริง) */
+    var h = u('contact');
+    /* ไม่มีช่องทางติดต่อ = ไม่แสดงปุ่ม (ไม่ให้ข้อความสำหรับคนแก้ไฟล์หลุดขึ้นเว็บจริง) */
     var links = items.length
-      ? '<div class="contact-links">' + items.map(function (c) { return chipLink(c, 'btn'); }).join('') + '</div>'
+      ? '<div class="contact-links">' + items.map(function (c) { return chipLink(c, 'btn light'); }).join('') + '</div>'
       : '';
-    $('contactInner').innerHTML = heading('contact') +
-      '<div class="contact-card card"><div><h3>' + esc(t(pf.name)) + '</h3><p>' + esc(t(pf.role)) + '</p></div>' + links + '</div>';
+    var photo = smallPhoto(pf) ? '<img class="contact-photo" src="' + attr(smallPhoto(pf)) + '" alt="' + attr(t(pf.name)) + '">' : '';
+    $('contactInner').innerHTML =
+      '<div class="contact-card reveal">' +
+        '<div class="contact-main">' + photo +
+          '<div><p class="eyebrow light"><span class="num">' + pad2(SECTION_NO.contact) + '</span>' + esc(h.eyebrow) + '</p>' +
+          '<h2>' + esc(h.h) + '</h2><p>' + esc(h.p) + '</p>' +
+          '<p class="contact-name">' + esc(t(pf.name)) + ' · ' + esc(t(pf.role)) + '</p></div>' +
+        '</div>' + links +
+      '</div>';
   }
 
   function renderFooter() {
@@ -632,6 +691,22 @@
     $('lightbox').setAttribute('aria-label', u('enlarge'));
   }
 
+  /* ---------- ค่อย ๆ แสดงตอนเลื่อนถึง ---------- */
+  var revealIO = null;
+  function setupReveal() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('rv');
+    if (!revealIO) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal:not(.in)'), function (el) { revealIO.observe(el); });
+  }
+
   /* ---------- render all ---------- */
   function renderAll() {
     var pf = P.profile || {};
@@ -651,6 +726,7 @@
     renderContact();
     renderFooter();
     renderLBLabels();
+    setupReveal();
   }
 
   function setLang(l) {
@@ -661,9 +737,11 @@
     try {
       var url = new URL(window.location.href);
       if (url.searchParams.has('lang')) { url.searchParams.set('lang', l); history.replaceState(null, '', url.toString()); }
-    } catch (e) { /* file:// บางเบราว์เซอร์ไม่ให้แก้ URL */ }
+    } catch (err) { /* file:// บางเบราว์เซอร์ไม่ให้แก้ URL */ }
     var y = window.scrollY;
     renderAll();
+    /* หลังสลับภาษา ไม่ต้องเล่นแอนิเมชันซ้ำ */
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); });
     window.scrollTo(0, y);
   }
 
@@ -739,10 +817,11 @@
     if (bar != null) showTip(+bar, e.target); else hideTip();
   });
 
-  /* เปิดรายละเอียดทุกกล่องก่อนพิมพ์/บันทึก PDF แล้วปิดกลับ */
+  /* เปิดรายละเอียดทุกกล่องและแสดงทุกส่วนก่อนพิมพ์/บันทึก PDF แล้วคืนค่า */
   var openedForPrint = [];
   window.addEventListener('beforeprint', function () {
     openedForPrint = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); });
     Array.prototype.forEach.call(document.querySelectorAll('details.more:not([open])'), function (d) { d.open = true; openedForPrint.push(d); });
   });
   window.addEventListener('afterprint', function () {
@@ -756,8 +835,12 @@
     if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
   }
 
-  /* ไฮไลต์เมนูตามส่วนที่กำลังอ่าน */
+  /* ไฮไลต์เมนูตามส่วนที่กำลังอ่าน + เงาแถบบนเมื่อเลื่อน */
   function watchSections() {
+    var bar = document.querySelector('.topbar');
+    var onScroll = function () { if (bar) bar.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     if (!('IntersectionObserver' in window)) return;
     var current = null;
     var io = new IntersectionObserver(function (entries) {

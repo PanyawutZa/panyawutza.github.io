@@ -13,7 +13,9 @@ window.PORTFOLIO = {
   profile: {
     name: { th: "ปัญญาวุฒิ จินดา", en: "Panyawut Jinda" },
     role: "Odoo Developer · ERP & Mobile",
-    photo: "",                                            // เช่น "profile.jpg"
+    photo: "profile.jpg",                      // รูปแนวตั้ง 3:4
+    photoSquare: "profile-sq.jpg",             // รูปสี่เหลี่ยมจัตุรัส ใช้ในวงกลมเล็ก
+    techs: ["Odoo 14 / 18", "Python", "PostgreSQL", "OWL / JavaScript", "Flutter", "AI"],
     workplace: {
       th: "กลุ่มบริษัท NPD — 5 บริษัทในเครือ (เช่าอุปกรณ์ก่อสร้าง · ขายสินค้า · ขนส่ง)",
       en: "NPD Group — 5 companies (construction equipment rental · trading · logistics)"
@@ -23,7 +25,7 @@ window.PORTFOLIO = {
     email: "",
     phone: "",
     line: "",
-    github: "https://github.com/PanyawutZa",
+    github: "",
     linkedin: "",
     summary: {
       th: "นักพัฒนา Odoo ที่ดูแลระบบ ERP ของกลุ่มบริษัท 5 บริษัท ครบตั้งแต่บัญชีและภาษีไทย งานเช่า งานขนส่ง ไปจนถึง HR และเงินเดือน " +
@@ -37,8 +39,8 @@ window.PORTFOLIO = {
     { value: "1,010", label: { th: "commit ใน Git", en: "Git commits" }, note: { th: "พ.ค.–ธ.ค. 2569 · Odoo 14 และ 18", en: "May–Dec 2026 · Odoo 14 and 18" } },
     { value: "164", label: { th: "โมดูลบน Odoo 18", en: "modules on Odoo 18" }, note: { th: "พอร์ตจาก 14 จำนวน 154 · เขียนใหม่ 10", en: "154 ported from 14 · 10 new" } },
     { value: "60", label: { th: "โมดูลใหม่บน Odoo 14", en: "new modules on Odoo 14" }, note: { th: "สร้างเอง พ.ค.–ธ.ค. 2569", en: "created May–Dec 2026" } },
-    { value: "2", label: { th: "แอปมือถือ Flutter", en: "Flutter mobile apps" }, note: { th: "แอป HR และแอปคนขับ ~36,500 บรรทัด", en: "HR app and driver app, ~36,500 lines" } },
-    { value: "33", label: { th: "แบบฟอร์มเอกสาร", en: "document templates" }, note: { th: "JasperReports บน Odoo 18", en: "JasperReports on Odoo 18" } }
+    { value: "2", label: { th: "แอปมือถือ Flutter", en: "Flutter mobile apps" }, note: { th: "แอป HR และแอปคนขับ ต่อ Odoo ตรง", en: "HR app and driver app, wired to Odoo" } },
+    { value: "39", label: { th: "รายงาน Jasper", en: "Jasper reports" }, note: { th: "บน Odoo 18 · ใช้ QWeb บน Odoo 14", en: "on Odoo 18 · QWeb on Odoo 14" } }
   ],
 
   architecture: {
@@ -57,7 +59,7 @@ window.PORTFOLIO = {
         { th: "ขนส่ง & คลัง", en: "Logistics & inventory" },
         { th: "HR & เงินเดือน", en: "HR & payroll" },
         { th: "AI ตรวจเอกสาร", en: "AI document checks" },
-        { th: "แบบฟอร์ม Jasper 33 แบบ", en: "33 Jasper templates" }
+        { th: "รายงาน QWeb + Jasper", en: "QWeb + Jasper reports" }
       ]
     },
     linksOut: ["HTTPS API", "SOAP", "Sheets API"],
@@ -126,7 +128,6 @@ window.PORTFOLIO = {
           "HR data syncs one way from Odoo 14 during the parallel-run period"
         ]
       },
-      modules: ["npd_rental_import_o14", "npd_hrms_sync_o14", "npd_o14_account_code", "npd_sequence_auto_year_range", "npd_partner_tax_branch"],
       shots: [
         { src: "o18-home.jpg", ar: 1.94, cap: { th: "หน้ารวมแอป Odoo 18 ภาษาไทย พร้อมแอปที่ทำเอง: ขนส่ง จองคิวรถ ออฟฟิศ 3D เชื่อมสเปรดชีต ปล่อยเช่าระบบ ระบบบุคคล", en: "Odoo 18 home in Thai with custom apps: transport, vehicle booking, 3D office, spreadsheet sync, system rental, HR" } }
       ]
@@ -137,7 +138,7 @@ window.PORTFOLIO = {
       icon: "users",
       kicker: { th: "งานหลัก · บุคคลและเงินเดือน", en: "Core project · HR & payroll" },
       title: { th: "ระบบ HR และเงินเดือนบน Odoo 18", en: "HR and payroll on Odoo 18" },
-      metric: { value: "15", label: { th: "โมดูล · ~32,800 บรรทัด", en: "modules · ~32,800 lines" } },
+      metric: { value: "15", label: { th: "โมดูล HR บน Odoo 18", en: "HR modules on Odoo 18" } },
       tags: ["Odoo 18", "Python", "REST API", "JasperReports"],
       problem: {
         th: "ระบบเดิมเก็บข้อมูลลงเวลาไว้ในฐาน MySQL/PHP แยกจาก Odoo กฎเดียวกันถูกเขียนซ้ำสองภาษาแล้วให้ผลไม่ตรงกัน และตัวเลขภาษี ประกันสังคม OT ฝังอยู่ในโค้ด",
@@ -183,7 +184,6 @@ window.PORTFOLIO = {
           "Employees past their resignation date are deactivated automatically, together with their Odoo user"
         ]
       },
-      modules: ["npd_hrms_base", "npd_hrms_attendance", "npd_hrms_payroll", "npd_hrms_api", "npd_hrms_medical", "npd_hrms_commission", "npd_hrms_payroll_account"],
       shots: [
         { src: "o18-payroll-policy.jpg", ar: 1.94, cap: { th: "นโยบายเงินเดือนที่มีวันมีผล: ตัวหาร ชั่วโมงงาน พักเที่ยง กฎการหัก", en: "Dated payroll policy: divisors, work hours, lunch break, deduction rules" } },
         { src: "o18-tax-brackets.jpg", ar: 1.94, cap: { th: "ขั้นบันไดภาษีตั้งค่าได้ในหน้าจอ ไม่ต้องแก้โค้ด", en: "Progressive tax brackets set on screen, no code changes" } },
@@ -242,7 +242,6 @@ window.PORTFOLIO = {
           "Written in Python (Tkinter) and packaged as .exe files with PyInstaller"
         ]
       },
-      modules: ["npd_print_agent", "npd_print_to_drive"],
       shots: [
         { src: "o18-print-menu.jpg", ar: 1.94, cap: { th: "ปุ่มพิมพ์ในเอกสาร Odoo 18 มีเมนู \"สั่งไปยังเครื่องพิมพ์สาขา\"", en: "Every print menu in Odoo 18 gets \"Send to branch printer\"" } },
         { src: "o18-print-dialog.jpg", ar: 1.94, cap: { th: "เลือกแบบฟอร์มและสาขาปลายทาง (Odoo 18)", en: "Choose the template and destination branch (Odoo 18)" } },
@@ -252,6 +251,90 @@ window.PORTFOLIO = {
         { src: "print-agent-enroll.jpg", ar: 1.32, title: "NPD Print Agent", cap: { th: "ลงทะเบียนคอมสาขาครั้งแรก: เลือกสาขา ตั้งชื่อเครื่อง", en: "First-time enrolment: pick the branch and name the PC" } },
         { src: "o18-printers.jpg", ar: 1.94, cap: { th: "เครื่องพิมพ์ 73 เครื่องจากทุกสาขา พร้อมสถานะออนไลน์ (เบลอชื่อคอม)", en: "73 printers across branches with online status (PC names blurred)" } },
         { src: "o18-print-agents.jpg", ar: 1.94, cap: { th: "คอมสาขา 27 เครื่อง: การอนุมัติ ติดต่อล่าสุด รุ่นโปรแกรม", en: "27 branch PCs: approval, last contact, program version" } }
+      ]
+    },
+    {
+      id: "transport",
+      wide: true,
+      icon: "truck",
+      kicker: { th: "ขนส่ง · ทุกสาขา", en: "Logistics · every branch" },
+      title: { th: "ระบบขนส่งบน Odoo 18: จองคิวรถ ติดตาม GPS และรายงาน", en: "Logistics on Odoo 18: vehicle booking, GPS tracking and reports" },
+      metric: { value: "4,736", label: { th: "รายการจองคิวรถในระบบ", en: "vehicle bookings in the system" } },
+      tags: ["Odoo 18", "Python", "GPS API", "Dashboard"],
+      problem: {
+        th: "งานส่งของและรับคืนอุปกรณ์เช่าเกิดทุกวันจากหลายสาขา ต้องรู้ว่ารถคันไหนวิ่งงานไหน อยู่ที่ไหน และคิดค่าเที่ยวคนขับให้ถูก",
+        en: "Deliveries and rental returns happen every day across branches. We needed to know which truck runs which job, where it is, and to pay drivers correctly."
+      },
+      solution: {
+        th: [
+          "จองคิวรถจากใบสั่งขายหรือใบโอนสินค้า ระบุเที่ยวไป-กลับ ประเภทการจัดส่ง และใบรับคืนสินค้าเช่า",
+          "เชื่อม GPS ติดตามรถ: สถานะจอด/วิ่ง ความเร็ว เลขไมล์ และเครื่องยนต์ของรถทุกคัน",
+          "แอปคนขับรับงาน ส่งตำแหน่ง ปิดงานพร้อมหลักฐาน และตรวจสภาพรถประจำวัน",
+          "แดชบอร์ดรายงานรถ/คนขับ รายได้/เที่ยววิ่ง และค่าใช้จ่าย/งานซ่อม",
+          "ซิงก์ข้อมูลขนส่งจาก Odoo 14 ระหว่างช่วงใช้งานคู่ขนาน"
+        ],
+        en: [
+          "Book vehicles from sales orders or stock transfers, with round-trip status, delivery type and rental return slips",
+          "GPS tracking for every truck: parked/moving, speed, mileage and engine status",
+          "Driver app to take jobs, share location, close jobs with proof and run daily vehicle checks",
+          "Dashboards for vehicles/drivers, revenue/trips, and expenses/repairs",
+          "Logistics data synced from Odoo 14 during the parallel run"
+        ]
+      },
+      result: {
+        th: ["รายการจองคิวรถ 4,736 รายการ และรถติด GPS 23 คัน (ณ 8 ธ.ค. 2569)", "ค่าเที่ยวคนขับจากงานที่ปิดแล้วไหลเข้าเงินเดือนอัตโนมัติ"],
+        en: ["4,736 vehicle bookings and 23 GPS-tracked trucks (as of 8 Dec 2026)", "Trip pay from closed jobs flows into payroll automatically"]
+      },
+      details: { th: [], en: [] },
+      shots: [
+        { src: "o18-booking.jpg", ar: 1.94, cap: { th: "รายการจองคิวรถ: เที่ยวไป-กลับ ประเภทการจัดส่ง สาขา (เบลอชื่อลูกค้า ที่อยู่ และทะเบียนรถ)", en: "Vehicle bookings: round trips, delivery type, branch (customers, addresses and plates blurred)" } },
+        { src: "o18-gps.jpg", ar: 1.94, cap: { th: "GPS ติดตามรถ: สถานะ ความเร็ว เลขไมล์ เครื่องยนต์ (เบลอทะเบียนและพิกัด)", en: "GPS tracking: status, speed, mileage, engine (plates and coordinates blurred)" } },
+        { src: "o18-transport-dashboard.jpg", ar: 1.94, cap: { th: "แดชบอร์ดรายได้/เที่ยววิ่ง/การจอง (เบลอยอดเงินและชื่อคนขับ)", en: "Revenue / trips / bookings dashboard (amounts and driver names blurred)" } }
+      ]
+    },
+    {
+      id: "reports",
+      wide: true,
+      icon: "file",
+      kicker: { th: "รายงาน · แบบฟอร์มเอกสาร", en: "Reports · document templates" },
+      title: { th: "ออกรายงานและแบบฟอร์มด้วย QWeb และ JasperReports", en: "Reports and document templates with QWeb and JasperReports" },
+      metric: { value: "39", label: { th: "รายงาน Jasper บน Odoo 18", en: "Jasper reports on Odoo 18" } },
+      tags: ["QWeb", "JasperReports", "Odoo 14", "Odoo 18", "PDF"],
+      problem: {
+        th: "เอกสารลูกค้าและเอกสารบุคคลต้องออกมาตรงแบบฟอร์มเดิมของบริษัท ภาษาไทยต้องไม่เพี้ยน และ Odoo 18 ไม่มีฟอนต์ไทยกับตัวแปลงจำนวนเงินเป็นตัวอักษรให้",
+        en: "Customer and HR documents must match the company's existing paper forms, Thai text must render correctly, and Odoo 18 ships without Thai fonts or a baht-text converter."
+      },
+      solution: {
+        th: [
+          "Odoo 14: ออกแบบฟอร์มด้วย QWeb (HTML/CSS เป็น PDF) เช่น ใบกำกับภาษี ใบเสร็จ ใบสำคัญจ่าย หนังสือรับรอง ใบลา",
+          "Odoo 18: ย้ายแบบฟอร์มหลักไปเป็น JasperReports คุมตำแหน่งได้ละเอียด พิมพ์ตรงแบบฟอร์มกระดาษ",
+          "ใช้ QWeb ต่อกับเอกสารแบบจดหมาย เช่น หนังสือขอให้ชำระหนี้ค้างตามสัญญาเช่า",
+          "รายงานชุดเดียวใช้ได้ทั้งในเว็บ Odoo ในแอปมือถือ (ดาวน์โหลดใบลา PDF) และส่งไปพิมพ์ที่สาขา"
+        ],
+        en: [
+          "Odoo 14: templates built in QWeb (HTML/CSS to PDF) — tax invoices, receipts, payment vouchers, certificates, leave forms",
+          "Odoo 18: the main templates moved to JasperReports for exact positioning that matches the paper forms",
+          "QWeb kept for letter-style documents such as the overdue rental payment notice",
+          "One report works in the Odoo web client, in the mobile app (leave form PDF download) and when sent to a branch printer"
+        ]
+      },
+      result: {
+        th: ["รายงาน Jasper 39 รายการใช้งานบน Odoo 18 (ณ 8 ธ.ค. 2569)", "ใบลา PDF ชุดเดียวกันใช้ทั้งในระบบและในแอป HR"],
+        en: ["39 Jasper reports live on Odoo 18 (as of 8 Dec 2026)", "The same leave form PDF serves both Odoo and the HR app"]
+      },
+      details: {
+        th: [
+          "ข้อความไทยใน Jasper หายทั้งบรรทัดเมื่อช่องสูงน้อยกว่าขนาดตัวอักษร × 1.45 จึงตั้งเป็นเกณฑ์ออกแบบทุกฟอร์ม",
+          "เตรียมฟอนต์ไทยและการแปลงจำนวนเงินเป็นตัวอักษรภาษาไทยเองบน Odoo 18"
+        ],
+        en: [
+          "Thai text in Jasper disappears entirely when a field is shorter than font size × 1.45, so that became a design rule for every template",
+          "Thai fonts and Thai baht-text conversion were added on Odoo 18"
+        ]
+      },
+      shots: [
+        { src: "o18-jasper-leave.jpg", ar: 1.94, cap: { th: "ใบลา NPD/HR.03 จาก JasperReports บน Odoo 18 (ข้อมูลพนักงานสาธิต)", en: "Leave form NPD/HR.03 rendered by JasperReports on Odoo 18 (demo employee)" } },
+        { src: "o18-print-menu.jpg", ar: 1.94, cap: { th: "เมนูพิมพ์ในเอกสาร: เลือกแบบฟอร์ม หรือส่งไปพิมพ์ที่สาขา", en: "Print menu on a document: pick a template, or send it to a branch printer" } }
       ]
     },
     {
@@ -301,14 +384,13 @@ window.PORTFOLIO = {
           "Google Sheets access signs its own JWT, so no extra library is needed in the container"
         ]
       },
-      modules: ["npd_scb_auto_payment", "npd_scb_cashflow", "npd_payment_wht_receivable", "npd_advance_ai_entry", "npd_voucher_tax_invoice", "payment_slip_date_ai", "advance_clear_ai_check"]
     },
     {
       id: "ai-it",
       icon: "message",
       kicker: { th: "AI · ลดงาน IT", en: "AI · fewer IT tickets" },
       title: { th: "ตัวช่วย AI-IT ในแชทของ Odoo", en: "AI-IT assistant inside Odoo chat" },
-      metric: { value: "10,600", label: { th: "บรรทัด Python", en: "lines of Python" } },
+      metric: { value: "8", label: { th: "หัวข้อในแชท", en: "chat topics" } },
       tags: ["Odoo 14", "Odoo 18", "OWL", "Gemini"],
       problem: {
         th: "ปัญหาซ้ำ ๆ เช่น สต๊อกไม่พอ วันที่เอกสารผิด VAT ปัดเศษไม่ตรง ต้องรอทีม IT แก้ให้ทีละเรื่อง",
@@ -346,7 +428,6 @@ window.PORTFOLIO = {
           "Stock adjustments only touch the warehouse of the user's branch, cannot go below available stock, and need a note"
         ]
       },
-      modules: ["npd_ai_it_assistant"],
       shots: [
         { src: "o18-ai-it.jpg", ar: 1.94, cap: { th: "แท็บตัวช่วย AI-IT ในกล่องข้อความ: เลือกหัวข้อปัญหาแล้วคุยกับผู้ช่วย", en: "AI-IT tab in the messaging menu: pick a topic, then chat with the assistant" } }
       ]
@@ -382,7 +463,6 @@ window.PORTFOLIO = {
         th: ["AI ช่วยเขียนสรุปความผิดปกติให้คนตรวจอ่านง่าย ส่วนการตัดสินใช้กฎที่ตรวจสอบได้"],
         en: ["AI writes a readable summary for reviewers; the decision itself comes from auditable rules"]
       },
-      modules: ["npd_transport_fraud_check"],
       shots: [
         { src: "o18-fraud-check.jpg", ar: 1.94, cap: { th: "ผลตรวจรายเที่ยว: สรุปสั้น คะแนนความเสี่ยง ระดับที่ AI ให้ (เบลอชื่อคนขับและลูกค้า)", en: "Per-trip results: short summary, risk score, AI severity (driver and customer names blurred)" } }
       ]
@@ -391,9 +471,9 @@ window.PORTFOLIO = {
       id: "tax",
       icon: "file",
       kicker: { th: "บัญชี · ภาษีไทย", en: "Accounting · Thai tax" },
-      title: { th: "บัญชี ภาษีไทย และแบบฟอร์มเอกสาร", en: "Thai accounting, tax and document templates" },
-      metric: { value: "33", label: { th: "แบบฟอร์ม Jasper", en: "Jasper templates" } },
-      tags: ["Odoo 14", "Odoo 18", "JasperReports", "SOAP"],
+      title: { th: "บัญชีและภาษีไทย", en: "Thai accounting and tax" },
+      metric: { value: "1%", label: { th: "e-WHT ตามเกณฑ์ 2569", en: "e-WHT under 2026 rules" } },
+      tags: ["Odoo 14", "Odoo 18", "Python", "SOAP"],
       problem: {
         th: "งานภาษีไทยมีรายละเอียดที่ Odoo มาตรฐานไม่ครอบคลุม และเอกสารต้องพิมพ์ตรงแบบฟอร์มเดิมของบริษัท",
         en: "Thai tax has details standard Odoo does not cover, and documents must print exactly in the company's existing formats."
@@ -402,14 +482,12 @@ window.PORTFOLIO = {
         th: [
           "หัก ณ ที่จ่ายอัตโนมัติตามเกณฑ์ปี 2569 (ขั้นต่ำ 1,000 บาท สัญญาต่อเนื่อง e-WHT 1%) และออกเลขหนังสือแยกบริษัท",
           "VAT ปัดเศษฐาน/ภาษีให้ตรงยอดรวม เลขใบกำกับภาษีแยกเล่ม เมนูใบกำกับภาษีขาย/ซื้อ และ GL แตกตามใบกำกับ",
-          "ดึงชื่อ สาขา และที่อยู่จากเลขผู้เสียภาษีผ่านบริการของกรมสรรพากร",
-          "แบบฟอร์ม 33 แบบด้วย JasperReports: ใบกำกับภาษี ใบเสร็จ ใบแจ้งหนี้ สัญญาเช่า ใบเสนอราคา สลิป"
+          "ดึงชื่อ สาขา และที่อยู่จากเลขผู้เสียภาษีผ่านบริการของกรมสรรพากร"
         ],
         en: [
           "Automatic withholding tax under the 2026 rules (1,000-baht threshold, continuing contracts, 1% e-WHT) with certificate numbers per company",
           "VAT base/tax rounding that matches totals, separate tax invoice number books, sales/purchase tax invoice menus, and a general ledger split by tax invoice",
-          "Company name, branch and address looked up from a tax ID via the Revenue Department's service",
-          "33 JasperReports templates: tax invoices, receipts, invoices, rental contracts, quotations, payslips"
+          "Company name, branch and address looked up from a tax ID via the Revenue Department's service"
         ]
       },
       result: {
@@ -418,15 +496,12 @@ window.PORTFOLIO = {
       },
       details: {
         th: [
-          "ข้อความภาษาไทยในรายงาน Jasper หายทั้งบรรทัดเมื่อช่องสูงน้อยกว่าขนาดตัวอักษร × 1.45 จึงตั้งเป็นเกณฑ์ออกแบบทุกฟอร์ม",
           "ดึงข้อมูลกรมสรรพากรด้วยปุ่ม เติมลงฟอร์มฝั่งหน้าจอได้โดยไม่ต้องบันทึกก่อน"
         ],
         en: [
-          "Thai text in Jasper disappears entirely when a field is shorter than font size × 1.45, so that became a design rule for every template",
           "The Revenue Department lookup fills the form on the client side, without saving first"
         ]
       },
-      modules: ["npd_product_wht", "npd_tax_invoice_journal_sequence", "npd_partner_rd_lookup", "npd_doc_finder", "npd_doc_trace", "npd_gl_tax_invoice_partner"]
     },
     {
       id: "rental",
@@ -461,7 +536,6 @@ window.PORTFOLIO = {
         th: ["ค่าคอมมิชชั่นสาขาใช้ยอดเช่าสุทธิรายเดือน แล้วส่งต่อเข้าสลิปเงินเดือน"],
         en: ["Branch commissions use net monthly rental revenue and feed into payslips"]
       },
-      modules: ["npd_debt_summary", "baankheaw_debt_payment", "npd_deposit_return_status", "npd_rent_price_round", "npd_commission_report", "npd_free_shipping_campaign"],
       shots: [
         { src: "o18-rental-stock.jpg", ar: 1.94, cap: { th: "รายงานภาพรวมสต็อกเช่าแยกสาขา: ตั้งต้น คงเหลือ ถูกเช่า หาย ชำรุด ย้าย", en: "Rental stock overview by branch: opening, on hand, rented, lost, damaged, transfers" } }
       ]
@@ -503,38 +577,41 @@ window.PORTFOLIO = {
           "Read and write connectors live on separate URLs, so each can be closed or re-keyed on its own"
         ]
       },
-      modules: ["npd_mcp_write", "npd_spreadsheet_schedule", "npd_saas_manager", "npd_saas_client"]
     },
     {
       id: "devops",
       wide: true,
       icon: "server",
-      kicker: { th: "ระบบ · deploy", en: "Ops · deployment" },
-      title: { th: "ดูแลเซิร์ฟเวอร์และการขึ้นระบบ", en: "Servers and deployments" },
+      kicker: { th: "เซิร์ฟเวอร์ · สำรองข้อมูล", en: "Servers · backups" },
+      title: { th: "วางระบบเซิร์ฟเวอร์ VPS และระบบสำรองข้อมูล", en: "VPS servers and the backup system" },
       metric: { value: "2", label: { th: "ระบบ production", en: "production systems" } },
-      tags: ["Docker", "nginx", "Linux", "Git"],
+      tags: ["VPS", "Docker", "nginx", "Linux", "Backup"],
       problem: {
-        th: "ระบบที่หลายบริษัทใช้พร้อมกันต้องขึ้นของใหม่ได้บ่อยโดยไม่ล่ม",
-        en: "A system used by several companies at once has to take frequent releases without going down."
+        th: "ระบบที่หลายบริษัทใช้พร้อมกันต้องเสถียร ขึ้นของใหม่ได้บ่อย และกู้คืนได้ทันทีถ้ามีปัญหา",
+        en: "A system used by several companies at once has to stay stable, take frequent releases and be recoverable right away if something breaks."
       },
       solution: {
         th: [
-          "Odoo 18 บน Docker + nginx (websocket ให้แชทอัปเดตสด) ปรับจำนวน worker และหน่วยความจำของฐานข้อมูล",
-          "ขั้นตอนขึ้นระบบ: ฐานสาธิต → ฐานทดสอบ → ฐานจริง ทุกครั้ง สำรองไฟล์และตารางก่อนแก้",
-          "ป้องกันหน้าจัดการฐานข้อมูล และตัวเฝ้างานตั้งเวลา (cron) ที่หยุดทำงานเงียบ"
+          "วางเซิร์ฟเวอร์ VPS สำหรับ Odoo ด้วย Docker แยกส่วนแอป ฐานข้อมูล และ reverse proxy (nginx + HTTPS)",
+          "วางระบบสำรองข้อมูลอัตโนมัติทั้งฐานข้อมูลและไฟล์ และสำรองก่อนแก้ระบบทุกครั้ง",
+          "ขั้นตอนขึ้นระบบ: ฐานสาธิต → ฐานทดสอบ → ฐานจริง",
+          "เฝ้าระวังงานตั้งเวลาที่หยุดเงียบ ปิดหน้าจัดการฐานข้อมูลจากภายนอก และปรับขนาดเครื่องตามการใช้งาน"
         ],
         en: [
-          "Odoo 18 on Docker + nginx (websocket for live chat), with tuned workers and database memory",
-          "Release path every time: demo database → test database → production, backing up files and tables first",
-          "Protection for the database manager page, and a watchdog for cron threads that die silently"
+          "Set up VPS servers for Odoo with Docker, separating the app, the database and the reverse proxy (nginx + HTTPS)",
+          "Automatic backups of both databases and files, plus a backup before every change",
+          "Release path: demo database → test database → production",
+          "Watchdog for scheduled jobs that stop silently, the database manager closed to the outside, and capacity tuned to usage"
         ]
       },
       result: {
         th: ["Odoo 14 (5 ฐาน) และ Odoo 18 ทำงานคู่กันจนถึงวันตัดระบบ"],
         en: ["Odoo 14 (5 databases) and Odoo 18 run side by side until cutover"]
       },
-      details: { th: [], en: [] },
-      modules: ["npd_db_guard", "npd_cron_thread_guard"]
+      details: {
+        th: ["รายละเอียดเซิร์ฟเวอร์และระบบสำรองข้อมูลไม่เปิดเผยในหน้านี้ ด้วยเหตุผลด้านความปลอดภัย"],
+        en: ["Server and backup specifics are left out of this page for security reasons"]
+      }
     }
   ],
 
@@ -543,7 +620,7 @@ window.PORTFOLIO = {
       id: "hr-app",
       name: { th: "NPD HRMS — แอป HR สำหรับพนักงาน", en: "NPD HRMS — HR app for employees" },
       meta: [
-        { th: "Flutter / Dart · ~19,500 บรรทัด", en: "Flutter / Dart · ~19,500 lines" },
+        "Flutter / Dart",
         { th: "Android และ iOS · รุ่น 2.0.2", en: "Android and iOS · v2.0.2" },
         { th: "ต่อ Odoo 18 ผ่าน REST API", en: "Talks to Odoo 18 via REST API" }
       ],
@@ -592,7 +669,7 @@ window.PORTFOLIO = {
       id: "driver-app",
       name: { th: "NPD Logistics — แอปคนขับ", en: "NPD Logistics — driver app" },
       meta: [
-        { th: "Flutter / Dart · ~17,000 บรรทัด", en: "Flutter / Dart · ~17,000 lines" },
+        "Flutter / Dart",
         { th: "Android · รุ่น 1.2.9", en: "Android · v1.2.9" },
         { th: "ต่อระบบจองรถใน Odoo", en: "Connected to vehicle booking in Odoo" }
       ],
@@ -618,10 +695,13 @@ window.PORTFOLIO = {
           "New-job notifications and a version check before sign-in"
         ]
       },
-      note: { th: "หน้า \"งานของฉัน\" เบลอชื่อลูกค้าแล้ว", en: "Customer name blurred on the \"My jobs\" screen" },
+      note: { th: "ภาพจากแอปจริงบนมือถือ เบลอชื่อคนขับและชื่อลูกค้าแล้ว", en: "Screenshots from the real app on a phone, with driver and customer names blurred" },
       shots: [
-        { src: "drv-pin.jpg", cap: { th: "เข้าแอปด้วย PIN 6 หลัก", en: "6-digit PIN sign-in" } },
-        { src: "drv-jobs.jpg", cap: { th: "งานของฉัน: ติดตามตำแหน่งสด ปุ่มนำทางและเสร็จสิ้น", en: "My jobs: live tracking, navigate and complete" } }
+        { src: "drv-home.jpg", cap: { th: "หน้าหลัก: รายได้รอบนี้และเมนูงาน (เบลอชื่อคนขับ)", en: "Home: this cycle's earnings and job menu (driver name blurred)" } },
+        { src: "drv-jobs.jpg", cap: { th: "งานของฉัน: ติดตามตำแหน่งสด ปุ่มนำทางและเสร็จสิ้น (เบลอชื่อลูกค้า)", en: "My jobs: live tracking, navigate and complete (customer blurred)" } },
+        { src: "drv-inspect.jpg", cap: { th: "ตรวจสภาพรถประจำวัน 20 รายการพร้อมถ่ายรูป", en: "Daily 20-point vehicle check with photos" } },
+        { src: "drv-income.jpg", cap: { th: "รายได้ค่าเที่ยวและเบี้ยเลี้ยงแยกตามรอบ", en: "Trip pay and allowances by pay cycle" } },
+        { src: "drv-pin.jpg", cap: { th: "เข้าแอปด้วย PIN 6 หลัก", en: "6-digit PIN sign-in" } }
       ]
     }
   ],
@@ -699,9 +779,49 @@ window.PORTFOLIO = {
       ]
     },
     {
+      id: "kluenta",
+      name: { th: "KluenTa (คลื่นตา) — แอปตรวจจับกล้องแอบถ่ายและอุปกรณ์ติดตามตัว", en: "KluenTa — hidden-camera and tracker detector" },
+      meta: [
+        { th: "งานเสริม ทำในเวลาว่าง", en: "Side project, built in spare time" },
+        "Flutter / Dart",
+        "Android · iOS",
+        { th: "อยู่บน Google Play", en: "On Google Play" }
+      ],
+      link: { href: "https://kluenta.netlify.app", label: "kluenta.netlify.app" },
+      desc: {
+        th: "แอปช่วยตรวจหากล้องแอบถ่ายและอุปกรณ์ติดตามตัว เช่น ในห้องพัก ห้องน้ำ ห้องลองเสื้อ หรือในรถ ใช้สัญญาณ Wi-Fi Bluetooth เซนเซอร์แม่เหล็ก และกล้องของมือถือ พร้อมเว็บโปรโมตสองภาษา",
+        en: "An app that helps find hidden cameras and trackers — in hotel rooms, restrooms, fitting rooms or cars — using Wi-Fi, Bluetooth, the magnetometer and the phone camera, with a bilingual promo website."
+      },
+      features: {
+        th: [
+          "สแกนเครือข่าย Wi-Fi หาอุปกรณ์ที่มีลักษณะเหมือนกล้อง",
+          "โหมดตรวจด่วนห้องน้ำ/ห้องลองเสื้อ: ทำทีละขั้นพร้อมส่องหาเลนส์กล้อง",
+          "ตรวจเครื่องติดตาม GPS แบบ AirTag / SmartTag ผ่าน Bluetooth",
+          "เรดาร์สัญญาณ Wi-Fi / Bluetooth / มือถือรอบตัว และกราฟเซนเซอร์แบบสด",
+          "บอกผลตามที่วัดได้จริง ไม่ใส่ค่าความปลอดภัยที่เครื่องมือวัดไม่ได้"
+        ],
+        en: [
+          "Wi-Fi network scan for camera-like devices",
+          "Quick restroom / fitting-room check, step by step, with a lens-glint finder",
+          "Bluetooth detection of AirTag / SmartTag style trackers",
+          "Radar of nearby Wi-Fi / Bluetooth / cell signals and live sensor graphs",
+          "Honest readings only — no safety scores the phone cannot actually measure"
+        ]
+      },
+      frame: "phone",
+      shots: [
+        { src: { th: "kluenta-scan-th.jpg", en: "kluenta-scan-en.jpg" }, cap: { th: "หน้าตรวจกล้องแอบถ่าย", en: "Hidden-camera scan" } },
+        { src: { th: "kluenta-result-th.jpg", en: "kluenta-result-en.jpg" }, cap: { th: "ผลการสแกนเครือข่าย", en: "Network scan result" } },
+        { src: { th: "kluenta-restroom-th.jpg", en: "kluenta-restroom-en.jpg" }, cap: { th: "ตรวจด่วนห้องน้ำ / ห้องลองเสื้อ", en: "Quick restroom / fitting-room check" } },
+        { src: { th: "kluenta-tracker-th.jpg", en: "kluenta-tracker-en.jpg" }, cap: { th: "ตรวจเครื่องติดตาม GPS ในรถ", en: "GPS tracker check in a car" } },
+        { src: { th: "kluenta-radar-th.jpg", en: "kluenta-radar-en.jpg" }, cap: { th: "เรดาร์สัญญาณรอบตัว", en: "Signal radar" } },
+        { src: { th: "kluenta-live-th.jpg", en: "kluenta-live-en.jpg" }, cap: { th: "คลื่นสด: เสียงและสนามแม่เหล็ก", en: "Live waves: sound and magnetic field" } }
+      ]
+    },
+    {
       id: "office3d",
       name: { th: "ออฟฟิศ 3D ภายใน Odoo 18", en: "3D office inside Odoo 18" },
-      meta: ["Three.js · OWL", { th: "~9,500 บรรทัด JavaScript", en: "~9,500 lines of JavaScript" }],
+      meta: ["Three.js · OWL", "Odoo 18"],
       desc: {
         th: "หน้าออฟฟิศ 3D ในระบบ Odoo สร้างโต๊ะตามจำนวนพนักงานจริง แบ่งโซนตามสาขาและกลุ่มโต๊ะตามแผนก อ่านข้อมูลสดทุก 60 วินาที เพิ่มหรือย้ายพนักงานแล้วออฟฟิศเปลี่ยนตามเอง",
         en: "A 3D office page inside Odoo with a desk for every real employee, zoned by branch and grouped by department. It re-reads data every 60 seconds, so adding or moving staff updates the office by itself."
@@ -726,7 +846,7 @@ window.PORTFOLIO = {
     {
       id: "loan",
       name: { th: "ระบบสินเชื่อ (Odoo 18 ฐานแยก)", en: "Loan management (separate Odoo 18 database)" },
-      meta: ["Python · Odoo 18", { th: "~3,500 บรรทัด", en: "~3,500 lines" }],
+      meta: ["Python · Odoo 18", { th: "ฐานข้อมูลแยก", en: "Separate database" }],
       desc: {
         th: "จัดการสัญญาสินเชื่อ ดอกเบี้ยรายเดือนหรือรายปีตามประเภทสัญญา ดอกเบี้ยล่าช้า และแนบหลักฐานได้หลายไฟล์",
         en: "Loan contracts with monthly or yearly interest by contract type, late interest, and multiple evidence attachments."
