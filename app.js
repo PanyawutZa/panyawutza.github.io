@@ -202,9 +202,8 @@
   var SECTIONS = ['overview', 'featured', 'apps', 'projects', 'activity', 'modules', 'skills', 'contact'];
 
   function effectiveTheme() {
-    var set = document.documentElement.getAttribute('data-theme');
-    if (set === 'light' || set === 'dark') return set;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    /* ค่าเริ่มต้นของเว็บคือโทนมืด จนกว่าผู้ชมจะกดเปลี่ยนเอง */
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   }
 
   function smallPhoto(pf) { return pf.photoSquare || pf.photo || ''; }
@@ -819,12 +818,17 @@
 
   /* เปิดรายละเอียดทุกกล่องและแสดงทุกส่วนก่อนพิมพ์/บันทึก PDF แล้วคืนค่า */
   var openedForPrint = [];
+  var themeBeforePrint = null;
   window.addEventListener('beforeprint', function () {
     openedForPrint = [];
+    themeBeforePrint = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', 'light');
     Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); });
     Array.prototype.forEach.call(document.querySelectorAll('details.more:not([open])'), function (d) { d.open = true; openedForPrint.push(d); });
   });
   window.addEventListener('afterprint', function () {
+    if (themeBeforePrint) document.documentElement.setAttribute('data-theme', themeBeforePrint);
+    else document.documentElement.removeAttribute('data-theme');
     openedForPrint.forEach(function (d) { d.open = false; });
     openedForPrint = [];
   });

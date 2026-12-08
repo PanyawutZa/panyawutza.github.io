@@ -4,70 +4,6 @@
    ============================================================ */
 
 :root {
-  color-scheme: light;
-  --bg: #f6f7fc;
-  --bg-2: #eef1f9;
-  --surface: #ffffff;
-  --surface-2: #f4f6fb;
-  --surface-3: #e9edf6;
-  --ink: #0f172a;
-  --ink-2: #334155;
-  --muted: #64748b;
-  --line: #e4e8f1;
-  --line-2: #cfd6e4;
-  --brand-1: #4f46e5;
-  --brand-2: #7c3aed;
-  --brand-3: #0891b2;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef0ff;
-  --grad: linear-gradient(120deg, var(--brand-1) 0%, var(--brand-2) 52%, var(--brand-3) 100%);
-  --o14: #f47230;
-  --o18: #257de0;
-  --frame: #0b0f1a;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
-  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 14px 34px -18px rgba(30, 41, 82, .28);
-  --shadow-lg: 0 2px 8px rgba(15, 23, 42, .06), 0 32px 64px -28px rgba(30, 41, 82, .38);
-  --glow: 0 18px 44px -18px rgba(79, 70, 229, .6);
-  --radius: 22px;
-  --radius-sm: 12px;
-  --gh: 300px;
-  --gh-card: 250px;
-  --font: "Anuphan", "Leelawadee UI", "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
-  --display: "Prompt", "Anuphan", "Leelawadee UI", "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #070b16;
-    --bg-2: #0a1122;
-    --surface: #0f172b;
-    --surface-2: #131c35;
-    --surface-3: #1a2544;
-    --ink: #e8edf8;
-    --ink-2: #c3cbe0;
-    --muted: #8b97b5;
-    --line: #1c2742;
-    --line-2: #2b3a5c;
-    --brand-1: #818cf8;
-    --brand-2: #a78bfa;
-    --brand-3: #22d3ee;
-    --accent: #a5b4fc;
-    --accent-hover: #c7d2fe;
-    --accent-soft: #1b2152;
-    --o14: #e76624;
-    --o18: #338ced;
-    --frame: #02040a;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px -18px rgba(0, 0, 0, .8);
-    --shadow-lg: 0 2px 8px rgba(0, 0, 0, .45), 0 32px 64px -28px rgba(0, 0, 0, .9);
-    --glow: 0 18px 44px -18px rgba(129, 140, 248, .55);
-  }
-}
-
-:root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #070b16;
   --bg-2: #0a1122;
@@ -92,7 +28,44 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px -18px rgba(0, 0, 0, .8);
   --shadow-lg: 0 2px 8px rgba(0, 0, 0, .45), 0 32px 64px -28px rgba(0, 0, 0, .9);
   --glow: 0 18px 44px -18px rgba(129, 140, 248, .55);
+  --grad: linear-gradient(120deg, var(--brand-1) 0%, var(--brand-2) 52%, var(--brand-3) 100%);
+  --radius: 22px;
+  --radius-sm: 12px;
+  --gh: 300px;
+  --gh-card: 250px;
+  --font: "Anuphan", "Leelawadee UI", "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
+  --display: "Prompt", "Anuphan", "Leelawadee UI", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7fc;
+  --bg-2: #eef1f9;
+  --surface: #ffffff;
+  --surface-2: #f4f6fb;
+  --surface-3: #e9edf6;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e4e8f1;
+  --line-2: #cfd6e4;
+  --brand-1: #4f46e5;
+  --brand-2: #7c3aed;
+  --brand-3: #0891b2;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef0ff;
+  --o14: #f47230;
+  --o18: #257de0;
+  --frame: #0b0f1a;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 14px 34px -18px rgba(30, 41, 82, .28);
+  --shadow-lg: 0 2px 8px rgba(15, 23, 42, .06), 0 32px 64px -28px rgba(30, 41, 82, .38);
+  --glow: 0 18px 44px -18px rgba(79, 70, 229, .6);
+}
+
+
 
 /* สีประจำการ์ด */
 .tone-indigo { --tone: #4f46e5; --tone-2: #818cf8; }
@@ -336,7 +309,7 @@ html[lang="th"] .arch-label { text-transform: none; letter-spacing: 0; font-size
 }
 .arch-core {
   position: relative; overflow: hidden; color: #eef2ff; border-radius: 26px; padding: 26px;
-  background: radial-gradient(130% 130% at 0% 0%, #4338ca 0%, #312e81 38%, #0f172a 100%);
+  background: radial-gradient(130% 130% at 0% 0%, #3730a3 0%, #1e1b4b 40%, #070b16 100%);
   box-shadow: var(--shadow-lg), var(--glow);
 }
 .arch-core::after {
@@ -644,11 +617,8 @@ details.table-toggle summary { cursor: pointer; font-size: .88rem; color: var(--
 .rv .stats .stat:nth-child(4) { transition-delay: .2s; }
 .rv .stats .stat:nth-child(5) { transition-delay: .26s; }
 
-/* ---------- dark mode extras ---------- */
-:root[data-theme="dark"] .arch-core { background: radial-gradient(130% 130% at 0% 0%, #3730a3 0%, #1e1b4b 40%, #070b16 100%); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .arch-core { background: radial-gradient(130% 130% at 0% 0%, #3730a3 0%, #1e1b4b 40%, #070b16 100%); }
-}
+/* ---------- โทนสว่าง (เมื่อกดปุ่มเปลี่ยนโหมด) ---------- */
+:root[data-theme="light"] .arch-core { background: radial-gradient(130% 130% at 0% 0%, #4338ca 0%, #312e81 38%, #0f172a 100%); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
@@ -721,7 +691,7 @@ details.table-toggle summary { cursor: pointer; font-size: .88rem; color: var(--
 
 /* ---------- print / บันทึกเป็น PDF ---------- */
 @media print {
-  :root { --bg: #fff; --surface: #fff; --surface-2: #f6f6f6; }
+  :root { color-scheme: light; --bg: #fff; --bg-2: #fff; --surface: #fff; --surface-2: #f6f6f6; --surface-3: #eee; --ink: #0f172a; --ink-2: #334155; --muted: #64748b; --line: #e4e8f1; --line-2: #cfd6e4; --accent: #4f46e5; --accent-soft: #eef0ff; --o14: #f47230; --o18: #257de0; }
   .topbar, .tools, .hero-cta, .gallery-bar .arrows, .lightbox, .catalog-controls, .more-wrap, .skip { display: none !important; }
   .hero::before, .hero::after, .portrait-glow, .feature::after, .stat::after { display: none; }
   .rv .reveal { opacity: 1 !important; transform: none !important; }
